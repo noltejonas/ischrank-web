@@ -431,3 +431,14 @@ body dialog#fl-tour.liveTour::backdrop{background:transparent;backdrop-filter:no
  .uploadDock:has([data-try=question]) strong{font-size:12px}
  .uploadDock [data-try=question]{font-size:12px;padding:8px}
 }
+
+#training { gap:14px; min-width:0 }
+#training p, #training .tick, .web-auth .tick {font-size:.92rem;line-height:1.45}
+#training .tick {display:flex;align-items:flex-start;gap:10px}
+#training input[type=checkbox]{flex:none;width:20px;height:20px;margin-top:1px}
+#training select {display:block;width:100%;margin-top:7px;min-height:44px;background:transparent;color:inherit;border:1px solid currentColor;border-radius:12px;padding:8px;font:inherit}
+#training img {width:100%;max-height:230px;object-fit:contain;background:white;border-radius:12px}
+#training .train-link,.train-entry button {text-align:left;text-decoration:underline}
+.train-entry {display:flex;align-items:center;gap:12px;justify-content:space-between}
+.train-entry small {display:block}
+#training button:disabled {opacity:.5}
