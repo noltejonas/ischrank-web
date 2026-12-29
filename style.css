@@ -1838,14 +1838,6 @@ body:has(.scene.full) {
 .resaleForm .chips button {
   flex: 1;
 }
-.offer {
-  padding: 18px;
-  border-radius: 16px;
-  background: #f2eee7;
-}
-.offer h3 {
-  font-size: 19px;
-}
 .resaleForm input,
 .resaleForm textarea {
   line-height: 1.4;
@@ -2187,25 +2179,7 @@ form input[type="color"] {
 }
 .layout .stack:has(.dayCard){scroll-margin-top:74px}
 
-/* Closet controls */
-.closetFilters{display:grid;gap:14px;margin:14px 0 0;grid-template-columns:minmax(0,1fr)}
-.closetFilters .chips{position:relative}
-.closetFilters .chip{flex:none}
-.sortRow,.sortPick,.favorites{display:flex;align-items:center;gap:9px}
-.sortRow{flex-wrap:wrap}
-.sortPick, .sortRow .season,.favorites{height:42px;width:auto;max-width:none;min-width:0;border:1px solid #e6e1d9;border-radius:14px;background:#fff;color:var(--ink);font-size:14px;font-weight:550;padding:0 12px}
-.sortPick select{padding:0 3px 0 0;border:0;margin:0;font:inherit;width:auto;color:inherit;cursor:pointer}
-.favorites[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
-#hitCount{margin-left:auto;color:#746e64;font-variant-numeric:tabular-nums;white-space:nowrap}
-@media(max-width:600px){
-.sortRow{gap:7px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.sortRow .season,.sortPick,.favorites{font-size:13px;width:100%;padding:0 9px}
-.sortPick{gap:5px}
-.sortPick select{flex:1}
-.closetFilters .chips{gap:5px}
-}
 @media(max-width:370px){
-.sortPick svg{display:none}
 main .heading h1{font-size:24px}
 }
 .sectionButton{display:none}
@@ -2422,28 +2396,249 @@ dialog:has(.sectionLinks){position:fixed;inset:0 0 0 auto;margin:0;width:min(325
   white-space: normal;
   line-height: 1.15;
 }
-.categoryBar {
+/* A single strip with a fixed settings button and a swipeable list. */
+.closetFilters {
   display: flex;
   align-items: center;
+  gap: 9px;
   min-width: 0;
-  gap: 10px;
 }
-.categoryBar .chips {
-  min-width: 0;
+.closetFilters .chips {
+  position: relative;
   flex: 1;
-  display: flex;
-  overflow: auto;
-  flex-wrap: nowrap;
-  scrollbar-width: none;
-  padding: 2px 0;
   margin: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 2px 0;
 }
-.categoryBar .round {
-  flex: none;
+@media (max-width: 850px) {
+  .closetFilters .chips {
+    --edge: linear-gradient(
+      90deg,
+      transparent,
+      #000 var(--left, 0px),
+      #000 calc(100% - var(--right, 0px)),
+      transparent
+    );
+    -webkit-mask-image: var(--edge);
+    mask-image: var(--edge);
+  }
+  .closetFilters .chips.fadeLeft {
+    --left: 15px;
+  }
+  .closetFilters .chips.fadeRight {
+    --right: 15px;
+  }
 }
-.categoryBar .chips::-webkit-scrollbar {
+@media (max-width: 355px) {
+  .find:has(#find) {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+  #find {
+    padding-inline: 4px;
+  }
+}
+.closetFilters .chips::-webkit-scrollbar {
   display: none;
 }
+.closetFilters .chip {
+  flex: none;
+  min-height: 42px;
+  gap: 6px;
+}
+.closetFilters .round:hover {
+  box-shadow: inset 0 0 0 1px var(--fog);
+}
+.closetFilters .chip:focus-visible {
+  outline: 2px solid var(--coffee);
+  outline-offset: -3px;
+}
+.barStars {
+  display: inline-flex;
+  gap: 1px;
+}
+#hitCount {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+dialog:has(.barEditor) {
+  background: var(--page);
+  padding: 24px;
+  width: min(500px, 94vw);
+}
+dialog:has(.barEditor) h2 {
+  font-size: clamp(20px, 5.4vw, 25px);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.barEditor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 19px;
+}
+.barEditor p {
+  margin: -7px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--quiet);
+}
+.barEditor fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.barEditor legend {
+  padding: 0 0 9px;
+  font-size: 15px;
+  font-weight: 630;
+  letter-spacing: -0.02em;
+}
+.barOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.barOptions label {
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+}
+.barOptions input {
+  scroll-margin-block: 20px 100px;
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+}
+.barOptions span {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 39px;
+  border-radius: 22px;
+  padding: 8px 17px;
+  background: var(--sand);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 530;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.barOptions input:checked + span {
+  padding-inline: 8px 11px;
+  background: var(--text);
+  color: var(--page);
+}
+.barOptions input:focus-visible + span {
+  outline: 2px solid var(--coffee);
+  outline-offset: 2px;
+}
+.barOptions span svg {
+  width: 12px;
+  margin-right: 3px;
+  stroke-width: 2.4;
+}
+.barOptions input:not(:checked) + span svg {
+  display: none;
+}
+.barMore {
+  margin: -13px 0 -7px;
+}
+.barMore summary,
+.barManage,
+.barDefault {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--coffee);
+  font-weight: 550;
+  gap: 5px;
+  font-size: 14px;
+}
+.barMore summary::-webkit-details-marker {
+  display: none;
+}
+.barMore[open] summary svg {
+  transform: rotate(180deg);
+}
+.barMore[open] .barOptions {
+  margin: 3px 0 6px;
+}
+.barFooter {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 12px;
+  border-top: 1px solid var(--fog);
+  position: sticky;
+  bottom: -24px;
+  margin-bottom: -24px;
+  padding: 14px 0 20px;
+  background: var(--page);
+  z-index: 1;
+}
+.barFooter .primary {
+  min-height: 47px;
+  border-radius: 15px;
+}
+@media (min-width: 851px) {
+  .closetFilters .chips {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .closetFilters .chip {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .closetFilters,
+  .closetFilters .chips {
+    gap: 6px;
+  }
+  .closetFilters .round {
+    width: 40px;
+    height: 40px;
+  }
+  .closetFilters .chip {
+    min-height: 40px;
+    padding-inline: 14px;
+  }
+  dialog:has(.barEditor) {
+    padding: 19px;
+  }
+  .barFooter {
+    bottom: -19px;
+    margin-bottom: -19px;
+    padding: 12px 0 16px;
+  }
+  .barOptions span {
+    min-height: 41px;
+    padding-inline: 12px;
+  }
+  .barOptions input:checked + span {
+    padding-inline: 5px 7px;
+  }
+  .barOptions span svg {
+    width: 10px;
+    margin-right: 2px;
+  }
+}
+
 .groupRows .row {
   padding-block: 7px;
   border-bottom: 1px solid var(--fog);
@@ -2452,65 +2647,6 @@ dialog:has(.sectionLinks){position:fixed;inset:0 0 0 auto;margin:0;width:min(325
 }
 .groupRows small {
   padding-inline: 7px;
-}
-.closetFilters .sortRow {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 177px)) 1fr;
-  gap: 9px;
-  align-items: center;
-}
-.closetFilters .sortRow > :is(select, .sortPick, button) {
-  border: 1px solid var(--fog);
-  border-radius: 13px;
-  font-size: 14px;
-  font-weight: 550;
-  display: flex;
-  gap: 7px;
-  margin: 0;
-  align-items: center;
-  justify-content: center;
-  line-height: 1.1;
-  width: 100%;
-  padding: 0 11px;
-  background: var(--page);
-  min-height: 43px;
-  min-width: 0;
-  color: var(--text);
-  cursor: pointer;
-}
-.closetFilters .sortPick select {
-  border: 0;
-  width: 100%;
-  background: transparent;
-  min-width: 0;
-  font: inherit;
-  flex: 1;
-}
-.sortRow .triple {
-  display: flex;
-  gap: 1px;
-}
-.closetFilters .sortRow .favorites[aria-pressed="true"] {
-  background: var(--text);
-  color: var(--page);
-  border-color: transparent;
-}
-.closetFilters .favorites[aria-pressed="true"] svg {
-  animation: markStar 0.32s ease-out both;
-}
-.favorites svg:nth-child(2) {
-  animation-delay: 0.06s !important;
-}
-.favorites svg:nth-child(3) {
-  animation-delay: 0.12s !important;
-}
-@keyframes markStar {
-  0% {
-    transform: scale(0.6);
-  }
-  65% {
-    transform: scale(1.3);
-  }
 }
 .launchPair,
 .planModes {
@@ -2659,10 +2795,23 @@ dialog .photos {
   object-fit: contain;
   background: var(--sand);
 }
+.siteWork.w-soon {
+  padding-block: clamp(20px, 3.5vh, 40px);
+  gap: 10px;
+}
 .siteWork .builder {
-  width: min(100%, 340px);
-  height: auto;
-  overflow: visible;
+  width: min(100%, 540px, 59vh);
+  aspect-ratio: 100 / 66;
+  display: grid;
+  align-items: center;
+  filter: drop-shadow(0 11px 9px #63432a18);
+}
+.builder > :is(canvas, svg) {
+  width: 100%;
+  display: block;
+}
+.builder:has(canvas) > svg {
+  display: none;
 }
 .lennNod,
 .swingBoot,
@@ -2722,20 +2871,6 @@ dialog .photos {
     opacity: 1;
   }
 }
-@media (max-width: 850px) {
-  .closetFilters .sortRow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-  }
-  .closetFilters .sortRow > :is(select, .sortPick, button) {
-    padding-inline: 9px;
-    font-size: 13px;
-  }
-  .closetFilters #hitCount {
-    margin: 0;
-    grid-column: span 2;
-  }
-}
 @media (max-width: 540px) {
   .planModes button {
     font-size: 13px;
@@ -2775,21 +2910,12 @@ dialog .photos {
   .exception label:first-child {
     grid-column: span 2;
   }
-  .closetFilters .sortRow > :is(select, .sortPick, button) {
-    padding-inline: 6px;
-    font-size: 12px;
-    gap: 3px;
-  }
-  .closetFilters .sortPick svg {
-    display: none;
-  }
   .launchPair input[type="date"] {
     padding-inline: 3px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .siteWork *,
-  .favorites svg {
+  .siteWork * {
     animation: none !important;
   }
 }
@@ -2798,7 +2924,7 @@ dialog .photos {
 .lookGrid .lookCard {
   align-self: start;
 }
-main :is(.closetFilters, #prefs, #listing) select,
+main :is(#prefs, #listing) select,
 dialog
   :is(#autoPlan, #groupForm, #piece, #washForm, #w-feedback, #event)
   select {
@@ -2812,27 +2938,6 @@ dialog
   background-repeat: no-repeat;
   padding-right: 30px;
 }
-.closetFilters .sortRow > :is(select, .sortPick, button) {
-  height: 44px;
-}
-main .closetFilters .sortRow :is(#season, #tagFilter, #sortOrder) {
-  background-position: right 10px center;
-  padding-right: 25px;
-}
-main .closetFilters .sortRow #sortOrder {
-  height: 40px;
-  min-height: 0;
-  background-position: right 0 center;
-  padding-right: 15px;
-}
-:root[data-theme="dark"] body .sortRow .favorites[aria-pressed="true"] {
-  color: #241f19 !important;
-  background: #f3eee6 !important;
-}
-:root[data-theme="dark"] body .closetFilters .sortRow .sortPick select {
-  background-color: transparent !important;
-}
-:root[data-theme="dark"] body .closetFilters .sortRow select,
 :root[data-theme="dark"]
   body
   :is(
@@ -2850,20 +2955,7 @@ main .closetFilters .sortRow #sortOrder {
   background-repeat: no-repeat !important;
   background-position: right 10px center !important;
 }
-:root[data-theme="dark"] body .closetFilters .sortRow #sortOrder {
-  background-position: right 0 center !important;
-}
-@media (min-width: 851px) {
-  .categoryBar .chips {
-    flex-wrap: wrap;
-    row-gap: 7px;
-  }
-}
 @media (max-width: 389px) {
-  main .closetFilters .sortRow :is(#season, #tagFilter) {
-    padding-right: 17px;
-    background-position: right 5px center;
-  }
   .dayCard .dayAvatar:not(:has(.firstAvatar)) {
     min-width: 0;
     max-width: 43%;
@@ -2896,13 +2988,203 @@ main .closetFilters .sortRow #sortOrder {
 :root[data-theme="dark"] .lookTags span {
   background: #44382d;
 }
-@media (min-width: 851px) {
-  .categoryBar .chips {
-    overflow: visible;
+
+/* Explore */
+main:has(.exploreHead) {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+.intro.exploreHead {
+  margin: 18px 0;
+  gap: 12px;
+}
+.exploreHead .market {
+  margin: 0;
+}
+.listing .resaleForm,
+#listing {
+  min-width: 0;
+  gap: 12px;
+}
+.listing .resaleVisual {
+  height: clamp(480px, 65vh, 630px);
+}
+.saleFields,
+.saleFilters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.saleSize {
+  position: relative;
+}
+.saleHint,
+.saleConfirm {
+  color: var(--coffee);
+  font-size: 11px;
+  font-weight: 600;
+}
+.saleHint {
+  margin-left: 3px;
+}
+.saleConfirm {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  border-radius: 9px;
+  padding: 0 8px;
+  min-height: 32px;
+  background: var(--sand);
+}
+.saleSize:has(.saleConfirm) input {
+  padding-right: 88px;
+}
+#listing input:not([type="checkbox"]),
+#listing select,
+#salePicker select {
+  min-height: 44px;
+  margin-top: 5px;
+  padding-block: 9px;
+}
+#listing .sellDetails summary {
+  padding: 5px 0;
+}
+#listing .saleDescription {
+  margin-bottom: -8px;
+}
+#listing textarea {
+  margin: 0;
+  min-height: 98px;
+  font-size: 14px;
+  padding-block: 10px;
+}
+#listing .primary {
+  width: 100%;
+}
+dialog:has(#salePicker) {
+  width: min(580px, 94vw);
+}
+#salePicker {
+  gap: 12px;
+}
+#salePicker .find {
+  display: flex;
+  align-items: center;
+  background: var(--sand);
+  padding: 0 12px;
+  border-radius: 14px;
+  margin: 0;
+}
+#salePicker .find input {
+  margin: 0;
+  padding-inline: 0;
+}
+#salePicker .saleFilters {
+  gap: 8px;
+}
+#salePicker select {
+  margin: 0;
+  font-size: 14px;
+  padding-inline: 8px;
+  text-overflow: ellipsis;
+}
+#salePicker .row {
+  gap: 6px;
+}
+#salePicker .planLink {
+  color: var(--coffee);
+  font-size: 13px;
+}
+#salePicker .tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+}
+.saleResults {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: min(46vh, 480px);
+  max-height: clamp(118px, 88dvh - 336px, 480px);
+}
+.saleResults .pick {
+  flex: none;
+  padding: 8px;
+}
+.saleResults .picked {
+  background: var(--sand);
+  color: var(--text);
+}
+.saleResults .grow {
+  overflow-wrap: anywhere;
+}
+.saleResults small {
+  display: block;
+  margin-top: 3px;
+  color: var(--quiet);
+}
+.saleResults p {
+  padding: 16px 8px;
+}
+@media (max-width: 800px) {
+  main:has(.exploreHead) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
   }
-  .categoryBar .chips button {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    white-space: normal;
+  .listing {
+    gap: 12px;
+  }
+  .listing .resaleVisual {
+    height: clamp(105px, 15vh, 180px);
+  }
+  .listing .resaleVisual > img {
+    inset: 10px auto 10px 4%;
+    width: 52%;
+    height: calc(100% - 20px);
+  }
+  .listing .resaleVisual > div {
+    bottom: auto;
+  }
+  .intro.exploreHead {
+    margin-block: 10px;
+  }
+  .listing .resaleForm,
+  #listing {
+    gap: 9px;
+  }
+  .intro.exploreHead h1 {
+    font-size: 26px;
+  }
+  .exploreHead .market .chip {
+    padding: 9px 10px;
+  }
+  .saleFields {
+    gap: 10px;
+  }
+  #listing textarea {
+    font-size: 16px;
+    height: 98px;
+  }
+  dialog:has(#salePicker) {
+    padding: 16px;
+  }
+}
+@media (max-width: 420px) {
+  .saleFields label {
+    font-size: 12px;
+  }
+  .saleHint {
+    font-size: 10px;
+    margin-left: 0;
+  }
+}
+@media (max-width: 369px) {
+  .intro.exploreHead {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .saleFields .saleHint {
+    display: block;
   }
 }
