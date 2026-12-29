@@ -246,8 +246,34 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
 .demoRack>div{border:1px solid #fff9;border-radius:20%;aspect-ratio:1;width:100%;max-height:23%;background:#fffcf8dd;position:relative;box-shadow:0 8px 26px #8354281a;animation:pullPiece 8s calc(var(--i)*.54s) infinite both}
 .demoRack img{position:absolute;inset:10%;height:80%;width:80%;object-fit:contain;filter:drop-shadow(0 3px 4px #47322221)}
 .demoRack b{position:absolute;bottom:-4%;right:-5%;background:#644a33;color:white;display:grid;place-items:center;width:22%;aspect-ratio:1;border-radius:50%;font-size:clamp(10px,1vw,15px)}
-@keyframes pullPiece{0%,7%{opacity:0;transform:translateX(-150%) scale(.38)}17%{opacity:1;transform:scale(1.05) rotate(-3deg)}23%,78%{opacity:1;transform:none}85%,100%{opacity:0;transform:translateY(-13px) scale(.93)}}
-@keyframes demoScan{0%,35%,100%{opacity:0;top:9%}3%{opacity:1;top:9%}25%{opacity:1;top:88%}28%{opacity:0;top:88%}}
+/* A scan reveals the studio view from top to bottom. Only the example loops. */
+.scanOriginal{position:absolute;inset:9% 29% 9% 10%;display:flex;justify-content:center;animation:scanReveal 8s linear infinite}
+.scanOriginal img{max-width:100%;height:100%;object-fit:contain;display:block;border-radius:20px;box-shadow:0 12px 28px #5d433521}
+.demoExample .scanOriginal,.demoExample .demoFrame{inset:9% auto auto 40.5%;transform:translateX(-50%);height:82%;aspect-ratio:445/799;max-width:76%}
+.demoExample .demoFrame{top:7%;height:86%;max-width:79%}
+.demoExample .demoTurn{animation:showStudio 8s linear infinite}
+.demoExample .demoBeam{left:1%;width:79%}
+@keyframes showStudio{0%,11%,100%{clip-path:inset(0 0 100%);opacity:1}36%,96%{clip-path:inset(0);opacity:1}99.9%{clip-path:inset(0);opacity:0}}
+.scanDemo .demoBeam{animation-timing-function:linear;box-shadow:0 0 16px #f7bd78}
+.demoRack>div{--rise:40%;animation-delay:calc(var(--i)*.43s)}
+.demoRack>div:nth-child(2){--rise:105%}
+.demoRack>div:nth-child(3){--rise:145%}
+@keyframes scanReveal{0%,11%{clip-path:inset(0);opacity:1}36%,96%{clip-path:inset(100% 0 0);opacity:1}96.1%{clip-path:inset(0);opacity:0}100%{clip-path:inset(0);opacity:1}}
+@keyframes pullPiece{0%,39%{opacity:0;transform:translate(-175%,var(--rise)) scale(.45)}49%{opacity:1;transform:scale(1.05) rotate(-3deg)}55%,84%{opacity:1;transform:none}89%,100%{opacity:0;transform:translateY(-13px) scale(.93)}}
+@keyframes demoScan{0%,8%,100%{opacity:0;top:9%}11%{opacity:1;top:9%}36%{opacity:1;top:91%}39%,99%{opacity:0;top:91%}}
+.scanOwn .scanOriginal{animation:sendPhoto .6s ease-out both}
+.scanOwn .scanOriginal img{box-shadow:none}
+.scanOwn.hasCut .demoRack{animation:sendPhoto .5s ease-out .5s backwards}
+.scanOwn:not(.hasCut) .demoRack{visibility:hidden}
+.scanOwn .demoBeam{animation:readPhoto 2.6s ease-in-out infinite alternate}
+.scanOwn .demoTurn.fl-portrait{inset:9% 29% 9% 10%}
+.scanOwn.hasCut .ownCut{opacity:1;animation:sendPhoto .7s ease-out}
+.scanOwn.hasCut .scanOriginal{animation:liftPhoto .75s ease-in forwards}
+.scanOwn .demoRack>div{animation:liftCrop .65s cubic-bezier(.18,.76,.26,1) calc(var(--i)*.26s) both}
+@keyframes readPhoto{0%{top:9%;opacity:0}16%,84%{opacity:1}100%{top:91%;opacity:0}}
+@keyframes sendPhoto{from{transform:translateY(12%) scale(.87);opacity:0}to{transform:none;opacity:1}}
+@keyframes liftPhoto{from{clip-path:inset(0)}to{clip-path:inset(100% 0 0);opacity:0}}
+@keyframes liftCrop{from{opacity:0;transform:translate(-170%,var(--rise)) scale(.55)}to{opacity:1;transform:none}}
 #first-look .fl-shell .fl-body h1 em{color:#ac6439;font-weight:500;letter-spacing:-.06em}
 #first-look .fl-shell .fl-body h1{font-weight:725;letter-spacing:-.066em}
 [data-theme=dark] #first-look .fl-shell .fl-body h1 em{color:#f2bb8d}
@@ -285,18 +311,19 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
 @keyframes siteBreeze{to{transform:translateX(19px)}}
 @keyframes siteLift{0%,100%{transform:translateY(0)}40%,56%{transform:translateY(-21px)}}
 @media(max-width:660px){
- #first-look [data-page="3"] .fl-visual{height:20dvh}
+ body #first-look [data-page="3"] .fl-visual{height:clamp(200px,40dvh,385px)}
  #first-look [data-page="3"] h1{font-size:30px}
  .helpTabs button{font-size:13px;padding:8px 12px}
  .demoRack{width:min(20%,8vh);right:12%}
- .demoFrame{left:18%;right:36%}
+ .demoFrame{left:14%;right:33%}
  .demoTurn{left:10%}
+ .demoExample .demoBeam{left:11%;width:59%}
  #fl-tour .fl-tip .fl-controls button.fl-main{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
- .scanDemo *, .siteStage *, .uploadDock *, .lookMini canvas,.shoeArt,.unfold img{animation:none!important;transition:none!important}
+ .scanDemo *, .siteStage *, .uploadDock, .uploadDock *, .lookMini canvas,.shoeArt,.unfold img{animation:none!important;transition:none!important}
  .demoTurn .view0{opacity:1}
- .demoBeam{display:none}
+ .demoBeam,.scanDemo:not(.scanOwn) .scanOriginal,.scanOwn.hasCut .scanOriginal{display:none}
 }
 
 .demoRack img{mix-blend-mode:multiply}
@@ -324,6 +351,30 @@ body dialog#fl-tour.liveTour::backdrop{background:transparent;backdrop-filter:no
 .dayAvatar.fl-await{width:min(36vw,210px);flex-shrink:0}.dayAvatar.fl-await img{width:100%;height:100%;object-fit:contain}
 .fl-rail img{height:clamp(42px,8vw,82px);aspect-ratio:1;object-fit:contain}
 .tile .fl-ready{width:80%;height:80%;object-fit:contain}
+#first-look .fl-scanState{display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px;color:var(--coffee);margin-bottom:20px}
+.fl-scanState i,.fl-build>i{flex-shrink:0}
+#fl-tour.liveTour[data-step="0"] .fl-ring{border-radius:50%}
+.guidePulse{position:fixed;pointer-events:none;z-index:4;border-radius:32px;box-shadow:0 0 0 3px #ffd6a7;background:#efb76d42;animation:pressTarget .38s ease-out both}
+.guidePulse:after{content:"";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:100%;border:3px solid #fff9ea;animation:pressWave .38s ease-out both}
+@keyframes pressTarget{0%{opacity:0}25%{opacity:1;transform:scale(.92)}100%{opacity:.5;transform:scale(1.09)}}
+@keyframes pressWave{from{transform:scale(.14);opacity:1}to{transform:scale(1.55);opacity:0}}
+.uploadDock.fl-build{max-width:min(390px,calc(100vw - 106px));line-height:1.35}
+.uploadDock.fl-build button{border:0;border-radius:13px;font-size:13px;background:var(--sand);font-weight:600;min-height:38px;flex-shrink:0;padding:7px 12px;color:var(--text)}
+.uploadDock.fl-build button[data-fl=resumeTour],.uploadDock.fl-build button[data-fl=seeLook]{color:var(--page);background:var(--text)}
+.uploadDock.fl-build.fl-explain{padding:18px 20px}
+.uploadDock.fl-build div{max-width:none}
+.uploadDock.fl-build .dockPreview{width:42px;height:48px}
+.uploadDock.fl-build.fl-explain strong{font-size:17px;letter-spacing:-.03em}
+.fl-build .build-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fl-build .build-actions button{flex:1 1 auto}
+.fl-sample{cursor:default}
+.fl-sample small{display:block;color:var(--quiet);margin-top:4px}
+@media(max-width:720px){
+ .uploadDock.fl-build{left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:unset;padding:10px 12px}
+ .uploadDock.fl-build div{font-size:13px}
+ .uploadDock.fl-build.fl-explain{padding:14px}
+ .uploadDock.fl-build .build-actions button{padding-inline:7px}
+}
 .renewPhotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #fitting .renewPhoto{position:relative;display:grid;justify-items:center;align-content:center;gap:6px;min-height:112px;background:var(--sand);border:1px dashed var(--fog);border-radius:16px;padding:8px;font-size:13px;font-weight:600;cursor:pointer;text-align:center}
 .renewPhoto:focus-within{outline:2px solid var(--coffee)}

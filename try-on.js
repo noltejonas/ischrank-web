@@ -1,4 +1,10 @@
-window.lookPreview=()=>'<div class="scanDemo" role="img" aria-label="Ein Ganzk\xF6rperfoto wird gescannt. Wei\xDFes T-Shirt, Bundfaltenhose und graue Sneaker landen einzeln im Schrank."><div class="demoFloor"></div><div class="demoFrame"><i></i><i></i><i></i><i></i></div><div class="demoTurn">'+[0,1,2,3,4].map(i=>'<img alt="" src="look/city'+i+'.webp" class="view'+i+'">').join("")+'</div><div class="demoBeam"></div><div class="demoRack">'+["tee",36,9].map((n,i)=>'<div style="--i:'+i+'"><img alt="" src="look/'+n+'.webp"><b>\u2713</b></div>').join("")+"</div></div>",window.lookHost=()=>'<span aria-hidden="true" class="miniLenn"><img alt="" src="look/city0.webp"></span>',window.buildShop=()=>`<section class="shopBuild">
+window.lookPreview=(photo="",example=!1)=>{const personal=!!photo;return`<div class="scanDemo${personal?" scanOwn":example?" demoExample":""}" role="img" aria-label="${personal?"Dein Foto und die erkannten Kleidungsst\xFCcke":"Beispiel mit Spiegelbild, drehbarem Avatar, T-Shirt, Hose und Sneakern"}">
+    <div class="demoFloor"></div><div class="demoFrame"><i></i><i></i><i></i><i></i></div>
+    <div class="demoTurn${personal?" fl-portrait":""}">${personal?'<img alt="" class="ownCut">':[0,1,2,3,4].map(i=>'<img alt="" src="look/scan-'+i+'.webp" class="view'+i+'">').join("")}</div>
+    ${personal||example?'<div class="scanOriginal"><img alt="" src="'+(photo||"look/scan-photo.webp")+'"></div>':""}
+    <div class="demoBeam"></div>
+    <div class="demoRack">${personal?"":["tee","pants","shoe"].map((n,i)=>'<div style="--i:'+i+'"><img alt="" src="look/scan-'+n+'.webp"><b>\u2713</b></div>').join("")}</div>
+  </div>`},window.lookHost=()=>'<span aria-hidden="true" class="miniLenn"><img alt="" src="look/city0.webp"></span>',window.buildShop=()=>`<section class="shopBuild">
   <div class="siteStage" role="img" aria-label="Lenn sitzt auf einer Holzkiste auf der Baustelle und tippt auf seinem Laptop. Ein Kran hebt ein Paket.">
     <svg viewBox="0 0 540 310" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
       <defs>
