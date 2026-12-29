@@ -1,6 +1,6 @@
 window.lookPreview=(photo="",example=!1)=>{const personal=!!photo;return`<div class="scanDemo${personal?" scanOwn":example?" demoExample":""}" role="img" aria-label="${personal?"Dein Foto und die erkannten Kleidungsst\xFCcke":"Beispiel mit Spiegelbild, drehbarem Avatar, T-Shirt, Hose und Sneakern"}">
     <div class="demoFloor"></div><div class="demoFrame"><i></i><i></i><i></i><i></i></div>
-    <div class="demoTurn${personal?" fl-portrait":""}">${personal?'<img alt="" class="ownCut">':[0,1,2,3,4].map(i=>'<img alt="" src="look/scan-'+i+'.webp" class="view'+i+'">').join("")}</div>
+    <div class="demoTurn${personal?" fl-portrait":""}">${personal?'<img alt="" class="ownCut">':'<div class="demoViews">'+[0,1,2,3,4,3,2,1].map(i=>'<img alt="" src="look/scan-'+i+'.webp">').join("")+"</div>"}</div>
     ${personal||example?'<div class="scanOriginal"><img alt="" src="'+(photo||"look/scan-photo.webp")+'"></div>':""}
     <div class="demoBeam"></div>
     <div class="demoRack">${personal?"":["tee","pants","shoe"].map((n,i)=>'<div style="--i:'+i+'"><img alt="" src="look/scan-'+n+'.webp"><b>\u2713</b></div>').join("")}</div>

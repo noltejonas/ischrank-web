@@ -221,19 +221,19 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
 /* One scan animation across sign-in and onboarding. */
 .scanDemo {position:absolute;inset:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 42% 35%,#fffdf7 0,#f6eee2 45%,#dfcdb7 112%)}
 .scanDemo:after{content:"";position:absolute;inset:0;background:radial-gradient(#9b72472e 1px,transparent 1px);background-size:22px 22px;z-index:-1;mask-image:linear-gradient(100deg,#000,transparent 35%,transparent 65%,#000)}
-.demoTurn{position:absolute;height:82%;width:61%;left:10%;bottom:9%}
-.demoTurn img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:0}
-.demoTurn img{object-position:center bottom}
-.demoTurn .view0{animation:viewFront 8s steps(1,end) infinite}
-.demoTurn .view1{animation:viewQuarter 8s steps(1,end) infinite}
-.demoTurn .view2{animation:viewSide 8s steps(1,end) infinite}
-.demoTurn .view3{animation:viewRear 8s steps(1,end) infinite}
-.demoTurn .view4{animation:viewBack 8s steps(1,end) infinite}
-@keyframes viewFront{0%,100%{opacity:1}72%{opacity:0}94%{opacity:1}}
-@keyframes viewQuarter{0%,100%{opacity:0;transform:none}72%{opacity:1}75%,94%{opacity:0}91%{opacity:1;transform:scaleX(-1)}}
-@keyframes viewSide{0%,100%{opacity:0;transform:none}75%{opacity:1}78%,91%{opacity:0}88%{opacity:1;transform:scaleX(-1)}}
-@keyframes viewRear{0%,100%{opacity:0;transform:none}78%{opacity:1}81%,88%{opacity:0}85%{opacity:1;transform:scaleX(-1)}}
-@keyframes viewBack{0%,100%{opacity:0}81%{opacity:1}85%{opacity:0}}
+.demoTurn{position:absolute;height:82%;width:61%;left:10%;bottom:9%;overflow:hidden}
+.demoTurn img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.demoTurn .ownCut{opacity:0}
+.demoViews{display:flex;width:100%;height:100%;animation:turnSheet 8s steps(1,end) infinite}
+.demoViews img{flex:0 0 100%;min-width:0}
+.demoViews img:nth-child(n+6){transform:scaleX(-1)}
+/* One timeline for every stop. Independently toggling layers can drop a frame. */
+@keyframes turnSheet{
+  0%,94%,100%{transform:translateX(0)}
+  72%{transform:translateX(-100%)}75%{transform:translateX(-200%)}
+  78%{transform:translateX(-300%)}81%{transform:translateX(-400%)}
+  85%{transform:translateX(-500%)}88%{transform:translateX(-600%)}91%{transform:translateX(-700%)}
+}
 .demoFloor{position:absolute;bottom:6%;width:55%;height:6%;left:13%;background:radial-gradient(ellipse,#6143294a,transparent 67%)}
 .demoFrame{position:absolute;inset:6.5% 29% 6.5% 10%;opacity:.55}
 .demoFrame i{position:absolute;display:block;width:22px;height:22px;border:solid #a66c3a;border-width:2px 0 0 2px;border-radius:10px 0 0}
@@ -322,7 +322,6 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
 }
 @media(prefers-reduced-motion:reduce){
  .scanDemo *, .siteStage *, .uploadDock, .uploadDock *, .lookMini canvas,.shoeArt,.unfold img{animation:none!important;transition:none!important}
- .demoTurn .view0{opacity:1}
  .demoBeam,.scanDemo:not(.scanOwn) .scanOriginal,.scanOwn.hasCut .scanOriginal{display:none}
 }
 
