@@ -200,17 +200,18 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
 /* One scan animation across sign-in and onboarding. */
 .scanDemo {position:absolute;inset:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 42% 35%,#fffdf7 0,#f6eee2 45%,#dfcdb7 112%)}
 .scanDemo:after{content:"";position:absolute;inset:0;background:radial-gradient(#9b72472e 1px,transparent 1px);background-size:22px 22px;z-index:-1;mask-image:linear-gradient(100deg,#000,transparent 35%,transparent 65%,#000)}
-.demoTurn{position:absolute;height:82%;width:61%;left:10%;bottom:9%;animation:scanTurn 8s both infinite}
+.demoTurn{position:absolute;height:82%;width:61%;left:10%;bottom:9%}
 .demoTurn img,.siteLenn img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:0}
+.demoTurn img{object-position:center bottom}
 .demoTurn .view0{animation:viewFront 8s steps(1,end) infinite}
 .demoTurn .view1{animation:viewQuarter 8s steps(1,end) infinite}
 .demoTurn .view2{animation:viewSide 8s steps(1,end) infinite}
 .demoTurn .view3{animation:viewRear 8s steps(1,end) infinite}
 .demoTurn .view4{animation:viewBack 8s steps(1,end) infinite}
 @keyframes viewFront{0%,100%{opacity:1}72%{opacity:0}94%{opacity:1}}
-@keyframes viewQuarter{0%,100%{opacity:0}72%,91%{opacity:1}75%,94%{opacity:0}}
-@keyframes viewSide{0%,100%{opacity:0}75%,88%{opacity:1}78%,91%{opacity:0}}
-@keyframes viewRear{0%,100%{opacity:0}78%,85%{opacity:1}81%,88%{opacity:0}}
+@keyframes viewQuarter{0%,100%{opacity:0;transform:none}72%{opacity:1}75%,94%{opacity:0}91%{opacity:1;transform:scaleX(-1)}}
+@keyframes viewSide{0%,100%{opacity:0;transform:none}75%{opacity:1}78%,91%{opacity:0}88%{opacity:1;transform:scaleX(-1)}}
+@keyframes viewRear{0%,100%{opacity:0;transform:none}78%{opacity:1}81%,88%{opacity:0}85%{opacity:1;transform:scaleX(-1)}}
 @keyframes viewBack{0%,100%{opacity:0}81%{opacity:1}85%{opacity:0}}
 .demoFloor{position:absolute;bottom:6%;width:55%;height:6%;left:13%;background:radial-gradient(ellipse,#6143294a,transparent 67%)}
 .demoFrame{position:absolute;inset:6.5% 29% 6.5% 10%;opacity:.55}
@@ -287,3 +288,8 @@ dialog:has(#openSale)::backdrop{backdrop-filter:none;-webkit-backdrop-filter:non
 .uploadTiles.multiple .uploadTile [data-pick]{height:clamp(105px,17dvh,155px)}
 .uploadTiles.multiple .uploadTile [data-pick] img{max-width:clamp(58px,calc(17dvh - 45px),108px)}
 #openSale{line-height:1.35;text-align:center;white-space:normal}
+
+.renewArt{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 18px;background:var(--sand);border-radius:18px;font-size:14px;margin-bottom:20px}
+.renewArt .secondary{min-height:42px;width:auto;padding:8px 14px}
+.awaitingArt{display:grid;place-items:center;gap:6px;color:var(--quiet);align-self:center}
+.repairList{max-height:28vh;overflow:auto;line-height:1.55;font-size:14px;padding-left:22px}
