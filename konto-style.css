@@ -406,3 +406,28 @@ body dialog#fl-tour.liveTour::backdrop{background:transparent;backdrop-filter:no
 .unfold .folded{display:none;animation:none}
 .unfold .openpiece{animation:unfold .72s ease-out}
 .unfold .backprint{animation:enter .25s ease-out .65s backwards}
+
+/* The queue stays usable while a different upload is waiting for its cut. */
+.uploadDock [data-try=question]{padding:10px 12px;font-size:13px;flex-shrink:0;min-height:42px}
+.uploadDock [data-try=pause]{flex-shrink:0}
+.cutQuestion,.fixCut{display:grid;gap:12px;min-width:0}
+.cutQuestion>img{width:100%;height:clamp(115px,30dvh,250px);object-fit:contain;background:var(--sand);border-radius:18px}
+.cutAnswers{display:flex;flex-wrap:wrap;gap:6px}
+.cutAnswers:empty{display:none}
+.cutAnswers .chip{flex:1;padding:12px 8px;min-height:44px;font-size:14px}
+.cutQuestion small,.uploadIssue small{display:block;color:var(--quiet);font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.cutQuestion select,#fitting .fixCut select,#fitting .uploadTile .cutHint{display:block;width:100%;min-width:0;max-width:100%;min-height:42px;border:1px solid var(--fog);border-radius:13px;color:var(--text);background:var(--page);padding:0 10px;font:inherit}
+#fitting .uploadTile .cutHint{font-size:13px;text-align:center;padding:0 3px}
+#fitting .fixCut{gap:6px;font-size:14px}
+.uploadIssue{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:12px;border-radius:17px;background:var(--sand);padding:13px}
+.uploadIssue img{display:block;width:74px;height:80px;object-fit:contain;border-radius:10px}
+.uploadIssue strong{display:block;font-size:15px;margin-bottom:4px;overflow-wrap:anywhere}
+.uploadIssue label,.uploadIssue button{font-weight:550;font-size:13px;cursor:pointer;min-height:39px;display:flex;align-items:center;gap:6px}
+.uploadIssue .retryItem{grid-column:1/-1}
+.uploadIssue .retryPhoto,.uploadIssue .planLink{grid-column:1/-1;justify-self:start;margin-top:-10px;text-decoration:underline;text-underline-offset:3px}
+.uploadIssue .retryItem input{width:18px;height:18px;accent-color:var(--text)}
+@media(max-width:410px){
+ .uploadDock:has([data-try=question]) .dockPreview{width:36px;height:44px}
+ .uploadDock:has([data-try=question]) strong{font-size:12px}
+ .uploadDock [data-try=question]{font-size:12px;padding:8px}
+}
