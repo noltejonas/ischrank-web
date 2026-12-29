@@ -3202,8 +3202,16 @@ dialog:has(.pieceDetail) h2 {flex: 1; min-width: 0; overflow-wrap: anywhere}
 .pieceHelp {color: var(--quiet); background: transparent; height: 36px; width: 36px}
 .pieceDetail, .pieceChoices {display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px}
 .pieceStage {position: relative}
+.pieceStage .productTurn {perspective: none}
+.pieceStage .productTurn img {width: 65%;height: 76%;object-fit: contain;animation: none}
+.productStep {position:absolute;top:calc(50% - 20px);z-index:1;pointer-events:auto;left:8px;display:grid;place-items:center;
+  border-radius:50%;width:40px;height:40px;background:var(--page);color:var(--text);padding:0}
+.productStep + .productStep {left:auto;right:8px}
+.productSteps {position:absolute;display:flex;bottom:9px;gap:6px;align-items:center}
+.productSteps i {border-radius:50%;width:5px;height:5px;background:var(--quiet);opacity:.4}
+.productSteps .on {background:var(--text);opacity:1}
 .pieceStage .unfold {height: clamp(146px, 27dvh, 220px)}
-.pieceOriginal {position: absolute; inset: 0; border-radius: 18px; overflow: hidden; background: var(--cream); width: 100%; height: 100%}
+.pieceOriginal {position: absolute; z-index: 2; inset: 0; border-radius: 18px; overflow: hidden; background: var(--cream); width: 100%; height: 100%}
 .pieceOriginal img {width: 100%; height: 100%; object-fit: contain}
 .pieceOriginal span {position: absolute; left: 10px; bottom: 10px; background: var(--page); color: var(--text); font-size: 12px; border-radius: 16px; padding: 6px 10px}
 .pieceSources, .pieceInfo, .pieceRating {display: flex; align-items: center}
