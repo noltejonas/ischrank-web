@@ -3196,7 +3196,64 @@ dialog:has(#salePicker) {
 .barLive span{background:var(--sand);color:var(--text)}
 .flyingChip{position:fixed;z-index:6;pointer-events:none}
 .barEditor{min-width:0;grid-template-columns:minmax(0,1fr)}
-#fitPreview canvas{max-height:37dvh;max-width:100%;display:block;object-fit:contain;margin:auto}
+/* Piece details and corrections */
+dialog:has(.pieceDetail) > .stack > .row {gap: 8px}
+dialog:has(.pieceDetail) h2 {flex: 1; min-width: 0; overflow-wrap: anywhere}
+.pieceHelp {color: var(--quiet); background: transparent; height: 36px; width: 36px}
+.pieceDetail, .pieceChoices {display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px}
+.pieceStage {position: relative}
+.pieceStage .unfold {height: clamp(146px, 27dvh, 220px)}
+.pieceOriginal {position: absolute; inset: 0; border-radius: 18px; overflow: hidden; background: var(--cream); width: 100%; height: 100%}
+.pieceOriginal img {width: 100%; height: 100%; object-fit: contain}
+.pieceOriginal span {position: absolute; left: 10px; bottom: 10px; background: var(--page); color: var(--text); font-size: 12px; border-radius: 16px; padding: 6px 10px}
+.pieceSources, .pieceInfo, .pieceRating {display: flex; align-items: center}
+.pieceSources {gap: 8px}
+.pieceThumb {width: min(18vw, 78px); height: clamp(42px, 7dvh, 58px); background: var(--sand); border-radius: 11px; overflow: hidden}
+.pieceThumb img {width: 100%; height: 100%; object-fit: contain}
+.pieceThumb[aria-pressed=true] {outline: 2px solid var(--text); outline-offset: 2px}
+.pieceSources .secondary {margin-left: auto; font-size: 14px; padding: 0 15px; min-height: 44px; border-radius: 24px; gap: 7px; color: var(--text); border: 1px solid var(--fog)}
+.pieceInfo {justify-content: space-between; gap: 8px; margin-top: 3px}
+.pieceInfo > span, #adjust .row strong {min-width: 0; overflow-wrap: anywhere}
+.pieceInfo strong {font-size: 16px; letter-spacing: -.03em}
+.pieceInfo small {display: block; font-size: 13px; margin-top: 4px; color: var(--quiet)}
+.pieceRating button {width: 36px; height: 44px}
+.pieceRating button:last-child {width: 30px; justify-content: flex-end}
+.pieceDetail > p {font-size: 14px; color: var(--quiet); margin: 0}
+.pieceDetail .lookTags {margin: 0}
+.pieceActions, .fitActions {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 4px}
+.pieceActions button, .fitActions button {min-width: 0; padding: 0 6px; min-height: 50px}
+.pieceActions button:last-child:nth-child(odd) {grid-column: 1 / -1}
+.pieceChoices .pieceChoice {text-align: left; background: var(--sand); padding: 19px; gap: 16px; border-radius: 18px}
+.pieceChoice span {flex: 1}
+.pieceChoice strong {display: block; font-size: 16px; letter-spacing: -.025em}
+.pieceChoice small, .pieceWarnings, #adjust small {display: block; font-size: 13px; line-height: 1.4; color: var(--quiet); margin-top: 4px}
+.pieceChoices .planLink {justify-self: center; min-height: 40px}
+.pieceSeasons {border: none; padding: 0; margin: 0; min-width: 0}
+.pieceSeasons legend {font-size: 14px; font-weight: 600; padding: 0 0 9px}
+.pieceSeasons .checks {display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 5px}
+.pieceSeasons label {position: relative}
+.pieceSeasons .checks input {position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer}
+.pieceSeasons span {text-align: center; font-weight: 550; background: var(--sand); color: var(--text); padding: 11px 1px; border-radius: 20px; width: 100%}
+.pieceSeasons input:checked + span {background: var(--text); color: var(--page)}
+.pieceSeasons input:focus-visible + span {outline: 2px solid var(--coffee); outline-offset: 2px}
+#piece :is(.piecePhotos, .pieceMore) > summary, .pieceManage > summary {cursor: pointer; font-size: 14px; color: var(--quiet); font-weight: 550; padding: 5px 0}
+#piece details > .stack {margin-top: 9px}
+#piece .flex > label {min-width: 0; flex: 1}
+#piece .pieceGeneration:empty {display: none}
+.pieceManage .danger {margin-top: 12px}
+#adjust {gap: 13px}
+#adjust #fitPreview {display: grid; place-items: center; background: var(--cream); border-radius: 18px; height: clamp(160px,36dvh,340px)}
+#fitPreview canvas {width: 100%; height: 100%; min-height: 0; max-height: 100%; object-fit: contain}
+#adjust .resetFit {font-size: 13px; color: var(--quiet); gap: 5px; min-height: 32px}
+#adjust .fitSlider {display: grid; grid-template-columns: 1fr auto; font-size: 14px; color: var(--text); font-weight: 550}
+.fitSlider output {color: var(--quiet); font-size: 13px; font-variant-numeric: tabular-nums}
+#adjust .fitSlider input {grid-column: 1/-1; margin: 0; padding: 0; height: 28px; cursor: pointer; accent-color: var(--text); border: 0; background: transparent}
+@media (max-width: 375px) {
+  .pieceActions button, .fitActions button {font-size: 14px; gap: 5px}
+  .pieceSources .secondary {font-size: 13px; padding: 0 9px}
+  .pieceThumb {max-width: 16vw}
+  .pieceSeasons span {font-size: 12px}
+}
 main .intro.exploreHead{display:flex;align-items:flex-start;flex-direction:column;gap:19px}
 .intro.exploreHead .market{margin:0;align-self:flex-start;max-width:100%}
 main .planModes{display:flex;justify-content:flex-start}
