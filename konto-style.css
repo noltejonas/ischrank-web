@@ -150,3 +150,140 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
   .web-auth .w-catalog {width:clamp(38px, 6dvh, 60px);}
   .web-auth .w-cover > img {object-position:center 1%;}
 }
+
+#view canvas, .dayAvatar canvas, .lookFrame canvas, .avatarStage canvas {object-fit:contain;aspect-ratio:580/1060}
+.product .tile .shoeArt,.unfold .shoeArt {width:75%;height:75%;object-fit:contain;filter:drop-shadow(0 10px 6px #38261222);transition:transform .55s cubic-bezier(.16,.88,.25,1.3)}
+.product:is(:hover,:focus-visible) .shoeArt {transform:translateY(-5%) rotate(-9deg) scale(1.11)}
+.unfold .shoeArt {animation:liftFoot .65s ease-out}
+@keyframes liftFoot{from{transform:translateY(12%) rotate(9deg) scale(.8);opacity:0}60%{transform:rotate(-8deg) scale(1.05)}}
+.product .tile .folded,.product .tile .openpiece,.unfold img{object-fit:contain;filter:drop-shadow(0 5px 5px #3120121c)}
+.product .tile .backprint,.unfold .backprint{position:absolute;bottom:6%;right:5%;width:30%;height:31%;object-fit:contain;transition:opacity .25s}
+.product:hover .tile .backprint{opacity:0}
+.accountProfile,.accountFace,.accountGroup{display:grid;min-width:0;gap:13px}
+.accountFace{text-align:center;justify-items:center;gap:5px;margin-bottom:8px;overflow-wrap:anywhere}
+.accountFace span,.accountFace small,.accountProfile footer,.accountDelete{font-size:13px;color:var(--quiet)}
+.accountFace h3{font-size:23px;margin-top:8px}
+.avatarButton{position:relative;width:90px;height:90px;display:grid;place-items:center;border-radius:50%;background:var(--sand)}
+.avatarButton img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.avatarButton i{position:absolute;bottom:0;right:-2px;border-radius:50%;display:grid;place-items:center;width:30px;height:30px;background:var(--text);color:var(--page);border:2px solid var(--page)}
+.accountGroup{background:var(--sand);padding:0 15px;border-radius:19px;gap:0}
+.accountRow,.accountGroup .appearance{display:flex;align-items:center;justify-content:space-between;font-size:15px;min-height:48px;gap:14px}
+.accountGroup>*+*{border-top:1px solid var(--fog)}
+.accountProfile footer{display:flex;justify-content:center;gap:22px}
+.accountDelete{color:#b24f41}
+.accountProfile footer button,.accountDelete{min-height:36px;font-size:13px}
+#fitting [hidden],.uploadDock[hidden]{display:none!important}
+.uploadSwitch,.uploadTile div{display:flex;gap:6px;justify-content:space-around;align-items:center}
+.uploadSwitch{justify-content:flex-start;flex-wrap:wrap}
+.uploadTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.uploadTiles.multiple{max-height:45dvh;overflow-y:auto;overscroll-behavior:contain}
+.uploadTile{min-width:0;display:grid;align-content:start}
+.uploadTile [data-pick]{background:var(--sand);border:1px dashed var(--fog);border-radius:19px;display:grid;place-items:center;grid-template-rows:minmax(0,1fr) auto;gap:4px;height:clamp(128px,23dvh,210px);padding:10px;overflow:hidden;font-size:13px;font-weight:600}
+.uploadTile [data-pick] img{width:100%;height:100%;min-height:0;min-width:0;max-width:132px;max-height:132px;object-fit:contain;transition:transform .28s}
+#fitting .uploadTile .try-link{display:flex;align-items:center;gap:4px;padding:0;min-height:42px}
+#fitting .uploadTile .try-link{font-size:12px}
+#fitting [role=alert]:empty{display:none}
+.uploadDock{position:fixed;z-index:120;right:85px;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;background:var(--page);border-radius:21px;padding:11px 14px;max-width:calc(100vw - 106px);box-shadow:0 7px 40px #27161025;border:1px solid var(--fog);animation:tryLook .4s ease}
+.uploadDock div{display:grid;gap:4px;min-width:0;font-size:14px}
+.uploadDock div small{font-size:12px;color:var(--quiet)}
+.uploadDock img{height:57px;width:56px;object-fit:contain;animation:inspectItem 3s ease-in-out infinite}
+@keyframes inspectItem {0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-4px)}}
+@media(max-width:740px){
+ .uploadDock{left:10px;right:10px;max-width:unset;bottom:calc(78px + env(safe-area-inset-bottom));gap:7px}
+ .uploadDock div{flex:1}
+ .accountProfile{gap:9px}
+ .lookRule summary{font-size:14px;gap:6px}
+ .lookRule summary small{max-width:100px}
+ .uploadTile .try-link svg{display:none}
+ #fitting .uploadSwitch button{font-size:13px;padding:9px 12px}
+}
+/* One scan animation across sign-in and onboarding. */
+.scanDemo {position:absolute;inset:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 42% 35%,#fffdf7 0,#f6eee2 45%,#dfcdb7 112%)}
+.scanDemo:after{content:"";position:absolute;inset:0;background:radial-gradient(#9b72472e 1px,transparent 1px);background-size:22px 22px;z-index:-1;mask-image:linear-gradient(100deg,#000,transparent 35%,transparent 65%,#000)}
+.demoTurn{position:absolute;height:82%;width:61%;left:10%;bottom:9%;animation:scanTurn 8s both infinite}
+.demoTurn img,.siteLenn img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:0}
+.demoTurn .view0{animation:viewFront 8s steps(1,end) infinite}
+.demoTurn .view1{animation:viewQuarter 8s steps(1,end) infinite}
+.demoTurn .view2{animation:viewSide 8s steps(1,end) infinite}
+.demoTurn .view3{animation:viewRear 8s steps(1,end) infinite}
+.demoTurn .view4{animation:viewBack 8s steps(1,end) infinite}
+@keyframes viewFront{0%,100%{opacity:1}72%{opacity:0}94%{opacity:1}}
+@keyframes viewQuarter{0%,100%{opacity:0}72%,91%{opacity:1}75%,94%{opacity:0}}
+@keyframes viewSide{0%,100%{opacity:0}75%,88%{opacity:1}78%,91%{opacity:0}}
+@keyframes viewRear{0%,100%{opacity:0}78%,85%{opacity:1}81%,88%{opacity:0}}
+@keyframes viewBack{0%,100%{opacity:0}81%{opacity:1}85%{opacity:0}}
+.demoFloor{position:absolute;bottom:6%;width:55%;height:6%;left:13%;background:radial-gradient(ellipse,#6143294a,transparent 67%)}
+.demoFrame{position:absolute;inset:6.5% 29% 6.5% 10%;opacity:.55}
+.demoFrame i{position:absolute;display:block;width:22px;height:22px;border:solid #a66c3a;border-width:2px 0 0 2px;border-radius:10px 0 0}
+.demoFrame i:nth-child(2){right:0;transform:rotate(90deg)}
+.demoFrame i:nth-child(3){bottom:0;right:0;transform:rotate(180deg)}
+.demoFrame i:nth-child(4){bottom:0;transform:rotate(-90deg)}
+.demoBeam{position:absolute;top:8%;width:64%;height:2px;left:8.5%;background:linear-gradient(90deg,transparent,#c38243 12%,#ffd294 50%,#c38243 88%,transparent);animation:demoScan 8s infinite}
+.demoBeam:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6vh;background:linear-gradient(transparent,#fad28f50)}
+.demoRack{display:flex;flex-direction:column;justify-content:center;position:absolute;inset:0 6% 0 auto;width:22%;gap:3%}
+.demoRack>div{border:1px solid #fff9;border-radius:20%;aspect-ratio:1;width:100%;max-height:23%;background:#fffcf8dd;position:relative;box-shadow:0 8px 26px #8354281a;animation:pullPiece 8s calc(var(--i)*.54s) infinite both}
+.demoRack img{position:absolute;inset:10%;height:80%;width:80%;object-fit:contain;filter:drop-shadow(0 3px 4px #47322221)}
+.demoRack b{position:absolute;bottom:-4%;right:-5%;background:#644a33;color:white;display:grid;place-items:center;width:22%;aspect-ratio:1;border-radius:50%;font-size:clamp(10px,1vw,15px)}
+@keyframes pullPiece{0%,7%{opacity:0;transform:translateX(-150%) scale(.38)}17%{opacity:1;transform:scale(1.05) rotate(-3deg)}23%,78%{opacity:1;transform:none}85%,100%{opacity:0;transform:translateY(-13px) scale(.93)}}
+@keyframes demoScan{0%,35%,100%{opacity:0;top:9%}3%{opacity:1;top:9%}25%{opacity:1;top:88%}28%{opacity:0;top:88%}}
+#first-look .fl-shell .fl-body h1 em{color:#ac6439;font-weight:500;letter-spacing:-.06em}
+#first-look .fl-shell .fl-body h1{font-weight:725;letter-spacing:-.066em}
+[data-theme=dark] #first-look .fl-shell .fl-body h1 em{color:#f2bb8d}
+#first-look .fl-stories{margin-top:14px;display:grid;grid-template-columns:38px minmax(0,1fr) 45px;align-items:start;gap:12px;background:var(--sand);padding:16px;border-radius:20px;animation:tryLook .45s}
+#first-look .fl-stories p{margin:4px 0;font-size:14px;line-height:1.35}
+.fl-stories>img{width:45px;height:64px;object-fit:contain;align-self:center;animation:tryLook .38s}
+.miniLenn{display:inline-block;position:relative;overflow:hidden;border-radius:50%;background:#e2c8a9;width:39px;height:39px;flex:none}
+.miniLenn img{position:absolute;top:0;left:-42%;width:184%;height:auto;max-width:none;transform-origin:center top}
+.storyControls{display:flex;gap:8px;align-items:center;font-size:12px}
+#first-look .storyControls button{display:flex;align-items:center;color:var(--coffee);font-size:13px;font-weight:650}
+#first-look .storyControls button:last-child{margin-left:auto}
+#fl-tour .miniLenn{float:left;margin:8px 12px 3px 0}
+#fl-tour .fl-controls{clear:both}
+#fl-tour[data-step="2"] .fl-ring:after{display:none}
+.guideCursor{position:fixed;top:0;left:0;z-index:5;pointer-events:none;filter:drop-shadow(0 2px 3px #20160a44)}
+.helpTabs{display:flex;gap:7px;flex-wrap:wrap}
+.faq{display:grid;gap:10px}
+.faq button{display:flex;justify-content:space-between;align-items:center;gap:5px;text-align:left;background:var(--sand);padding:16px;border-radius:26px;font-size:15px;font-weight:550}
+.replayHost{display:flex;align-items:center;gap:14px}
+.shopBuild{display:grid;justify-items:center;gap:14px;text-align:center;padding:0 0 35px}
+.shopBuild h2{font-size:clamp(26px,3vw,40px);margin:0;letter-spacing:-.05em}
+.shopBuild p{margin:0}
+.shopBuild .secondary{width:auto;padding-inline:24px}
+.siteStage{position:relative;width:min(560px,100%);aspect-ratio:480/262;background:radial-gradient(ellipse,#f6d69d44,transparent 72%)}
+.siteStage svg{display:block;width:100%;height:100%;overflow:hidden}
+.siteLenn{position:absolute;left:22%;width:22%;height:80%;bottom:8%;transform:scaleX(-1)}
+.siteLenn img:nth-child(1){animation:buildFront 5s steps(1,end) infinite}
+.siteLenn img:nth-child(2){animation:buildQuarter 5s steps(1,end) infinite}
+.siteLenn img:nth-child(3){animation:buildSide 5s steps(1,end) infinite}
+.siteLift{animation:deliver 5s ease infinite}
+.siteLamp{animation:flash 1.2s ease-in-out infinite alternate}
+@keyframes flash{from{filter:drop-shadow(0 0 7px orange)}to{opacity:.52}}
+@keyframes buildFront{0%,75%,100%{opacity:1}14%{opacity:0}}
+@keyframes buildQuarter{0%,100%{opacity:0}14%,70%{opacity:1}20%,75%{opacity:0}}
+@keyframes buildSide{0%,70%,100%{opacity:0}20%{opacity:1}}
+@keyframes deliver{0%,100%{transform:translate(48px,-63px)}40%,60%{transform:translate(-18px,-14px)}}
+@media(max-width:660px){
+ #first-look .fl-stories{grid-template-columns:32px 1fr;padding:12px;gap:9px}
+ #first-look .fl-stories .miniLenn{width:32px;height:32px}
+ .fl-stories>img{display:none}
+ #first-look [data-page="3"] .fl-visual{height:20dvh}
+ #first-look [data-page="3"] h1{font-size:30px}
+ .helpTabs button{font-size:13px;padding:8px 12px}
+ .demoRack{width:min(20%,8vh);right:12%}
+ .demoFrame{left:18%;right:36%}
+ .demoTurn{left:10%}
+ #fl-tour .fl-tip .fl-controls button.fl-main{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .scanDemo *, .siteStage *, .uploadDock *, .lookMini canvas,.fl-stories *,.shoeArt,.unfold img{animation:none!important;transition:none!important}
+ .demoTurn .view0,.siteLenn img:first-child{opacity:1}
+ .demoBeam{display:none}
+}
+
+.demoRack img,.siteLift image,.fl-stories img:not(.miniLenn img){mix-blend-mode:multiply}
+#fl-tour .fl-tip{background:var(--page)}
+dialog:has(#openSale)::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none;background:#22160966}
+
+.uploadTiles.multiple .uploadTile [data-pick]{height:clamp(105px,17dvh,155px)}
+.uploadTiles.multiple .uploadTile [data-pick] img{max-width:clamp(58px,calc(17dvh - 45px),108px)}
+#openSale{line-height:1.35;text-align:center;white-space:normal}

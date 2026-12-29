@@ -3188,3 +3188,56 @@ dialog:has(#salePicker) {
     display: block;
   }
 }
+
+/* Wardrobe controls */
+.barEditor .barLive,.flyingChip,.barLive>*{display:flex;align-items:center;gap:7px}
+.barEditor .barLive{position:sticky;top:0;z-index:3;isolation:isolate;max-width:100%;min-width:0;overflow:auto;background:var(--page);padding:8px 0;scrollbar-width:thin}
+.barLive>*,.flyingChip{white-space:nowrap;flex:none;border-radius:32px;padding:10px 13px;background:var(--text);color:var(--page);font-size:13px;font-weight:600}
+.barLive span{background:var(--sand);color:var(--text)}
+.flyingChip{position:fixed;z-index:6;pointer-events:none}
+.barEditor{min-width:0;grid-template-columns:minmax(0,1fr)}
+#fitPreview canvas{max-height:37dvh;max-width:100%;display:block;object-fit:contain;margin:auto}
+main .intro.exploreHead{display:flex;align-items:flex-start;flex-direction:column;gap:19px}
+.intro.exploreHead .market{margin:0;align-self:flex-start;max-width:100%}
+main .planModes{display:flex;justify-content:flex-start}
+main .planModes button{flex:none;padding-inline:24px;width:auto}
+.lookRule,.special{border-radius:20px;background:var(--sand);overflow:hidden}
+.lookRule summary,.special summary{list-style:none;display:flex;gap:12px;align-items:center;cursor:pointer;min-height:54px;padding:8px 14px}
+.lookRule summary::-webkit-details-marker,.special summary::-webkit-details-marker{display:none}
+.lookRule summary strong{flex:1;overflow-wrap:anywhere;min-width:0}
+.lookRule[open] summary svg{transform:rotate(180deg)}
+.lookMini{display:grid;place-items:center;height:85px;width:50px;flex:none;transition:height .3s,width .3s}
+.lookRule[open] .lookMini{height:156px;width:86px}
+.lookMini canvas{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;touch-action:pan-y}
+@keyframes tryLook {from{opacity:0;transform:translateY(6px) scale(.93)}}
+.lookRule .ruleRow{margin:0;background:transparent;padding:0 14px 14px}
+.special[open]{padding-bottom:12px}
+.special>button,.special>section{margin:8px auto;width:calc(100% - 24px)}
+.special summary{font-weight:650}
+.washList .washRow{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px}
+.washList .washRow>.careLine{justify-content:flex-end}
+.washList .washRow>.careLine small{max-width:12em;text-align:right}
+.washList .washRow>.dayActions{margin:0;padding-left:54px}
+@media(min-width:741px){
+  .washList .washRow{grid-template-columns:minmax(0,1fr) auto auto}
+  .washList .washRow>.dayActions{grid-column:2;grid-row:1;padding-left:0}
+  .washList .washRow>.careLine{grid-column:3;grid-row:1}
+}
+@media(max-width:740px){
+ .washList .washRow>.dayActions{grid-column:span 2}
+ .washList .washRow>.careLine small{max-width:7em}
+}
+@media(max-width:360px){.washList .washRow>.dayActions{padding-left:0}}
+.washList .careLine{gap:10px}
+.washList .washRow .left{overflow-wrap:anywhere;min-width:0}
+
+.lookRule,.ruleRow,#prefs,#autoPlan,.special,.washList,.washRow,.lookRule summary,.lookRule .ruleRow > *{min-width:0;max-width:100%}
+.lookRule summary small{flex:0 1 auto;max-width:34%;font-size:12px}
+.lookRule summary svg{flex:none}
+@media(max-width:440px){
+  .lookRule summary{gap:9px;padding-inline:10px;font-size:14px}
+  .lookRule[open] .lookMini{height:128px;width:70px}
+  .lookRule .ruleRow{padding-inline:10px}
+  .lookRule .weekDays{gap:3px}
+  .lookRule .weekDays span{min-width:0;padding-inline:1px}
+}
