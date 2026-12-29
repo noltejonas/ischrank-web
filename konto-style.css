@@ -113,3 +113,40 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
 #fitting .try-photo .try-link:disabled { opacity:.5; }
 #fitting .try-input-status:not([hidden]) { border-left:3px solid var(--coffee); padding-left:10px; }
 .product .tile .piecePhoto,.unfold .piecePhoto { object-fit:contain; width:82%; height:82%; }
+
+.web-auth .auth-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 4px;
+  border-radius: 16px;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.web-auth .auth-switch button {
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+.web-auth .auth-switch button[aria-pressed=true] {
+  background: #fff;
+  color: #26231f;
+  box-shadow: 0 1px 5px #3b29111a;
+}
+:root[data-theme=dark] .web-auth .auth-switch button[aria-pressed=true] {
+  background: #43403b;
+  color: #fff;
+}
+.web-auth form { gap: 14px; }
+.web-auth form small, .web-auth form label.tick { font-size: 14px; line-height: 1.4; }
+.web-auth form small { color: var(--quiet); }
+.web-auth form #authError { color: #ac3d24; font-size: 14px; }
+:root[data-theme=dark] .web-auth form #authError { color: #ffb59a; }
+@media(max-width: 740px) {
+  .web-auth:has(#register[aria-pressed=true]) .w-cover { display:none; }
+  .web-auth .accountBox p {font-size:15px;}
+  .web-auth form {gap:12px;}
+  .web-auth .w-cover {height:clamp(150px,24dvh,230px);}
+  .web-auth .w-catalog {width:clamp(38px, 6dvh, 60px);}
+  .web-auth .w-cover > img {object-position:center 1%;}
+}
