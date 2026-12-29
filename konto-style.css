@@ -150,6 +150,14 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
   .web-auth .w-catalog {width:clamp(38px, 6dvh, 60px);}
   .web-auth .w-cover > img {object-position:center 1%;}
 }
+.web-auth .wait-position { display:grid; gap:7px; padding:18px 20px; border-radius:18px; background:color-mix(in srgb, currentColor 5%, transparent); }
+.web-auth .wait-position strong { font-size:20px; letter-spacing:-.03em; }
+.web-auth .wait-position span { font-size:15px; line-height:1.45; color:var(--quiet); }
+.web-auth .waitlist .flex {align-items:center;justify-content:center;gap:18px;font-size:14px;color:var(--quiet);}
+.web-auth .waitlist a {color:inherit;}
+.web-auth .waitlist h1:focus {outline:0}
+.web-auth #leave-queue {min-height:44px}
+@media(max-width:740px){.web-auth:has(.waitlist) .w-cover{display:none}}
 
 #view canvas, .dayAvatar canvas, .lookFrame canvas, .avatarStage canvas {object-fit:contain;aspect-ratio:580/1060}
 .product .tile .shoeArt,.unfold .shoeArt {width:75%;height:75%;object-fit:contain;filter:drop-shadow(0 10px 6px #38261222);transition:transform .55s cubic-bezier(.16,.88,.25,1.3)}
