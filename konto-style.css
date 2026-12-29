@@ -187,18 +187,31 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
 .uploadTiles.multiple{max-height:45dvh;overflow-y:auto;overscroll-behavior:contain}
 .uploadTile{min-width:0;display:grid;align-content:start}
 .uploadTile [data-pick]{background:var(--sand);border:1px dashed var(--fog);border-radius:19px;display:grid;place-items:center;grid-template-rows:minmax(0,1fr) auto;gap:4px;height:clamp(128px,23dvh,210px);padding:10px;overflow:hidden;font-size:13px;font-weight:600}
-.uploadTile [data-pick] img{width:100%;height:100%;min-height:0;min-width:0;max-width:132px;max-height:132px;object-fit:contain;transition:transform .28s}
+.uploadTile [data-pick] img{width:100%;height:100%;min-height:0;min-width:0;max-width:132px;max-height:132px;object-fit:contain}
 #fitting .uploadTile .try-link{display:flex;align-items:center;gap:4px;padding:0;min-height:42px}
 #fitting .uploadTile .try-link{font-size:12px}
 #fitting [role=alert]:empty{display:none}
 .uploadDock{position:fixed;z-index:120;right:85px;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;background:var(--page);border-radius:21px;padding:11px 14px;max-width:calc(100vw - 106px);box-shadow:0 7px 40px #27161025;border:1px solid var(--fog);animation:tryLook .4s ease}
-.uploadDock div{display:grid;gap:4px;min-width:0;font-size:14px}
-.uploadDock div small{font-size:12px;color:var(--quiet)}
-.uploadDock img{height:57px;width:56px;object-fit:contain;animation:inspectItem 3s ease-in-out infinite}
-@keyframes inspectItem {0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-4px)}}
+.uploadDock.processing{width:398px}
+.uploadDock div{flex:1;display:grid;gap:4px;min-width:0;font-size:14px;max-width:275px;overflow-wrap:anywhere}
+.uploadDock div strong{font-size:14px}
+.uploadDock div small{font-size:12px;color:var(--quiet);line-height:1.35}
+.uploadDock .planLink{font-size:13px;min-height:40px}
+.dockPreview{position:relative;display:grid;grid-template:100% / 100%;place-items:center;flex:none;width:56px;height:58px;border-radius:12px;overflow:hidden}
+.dockPreview img{width:100%;height:100%;min-height:0;object-fit:contain}
+.processing .dockPreview{background:var(--sand)}
+.processing .dockPreview img{padding:3px}
+.uploadDock progress{width:100%;height:4px;border:0;border-radius:4px;overflow:hidden;appearance:none;-webkit-appearance:none;background:var(--fog);accent-color:var(--coffee);margin-top:3px}
+.uploadDock progress::-webkit-progress-bar{background:var(--fog)}
+.uploadDock progress::-webkit-progress-value{background:var(--coffee);border-radius:4px}
+.uploadDock progress::-moz-progress-bar{background:var(--coffee);border-radius:4px}
+@media(prefers-reduced-motion:no-preference){
+ .processing .dockPreview:after{content:"";position:absolute;inset:0 2px auto;height:2px;border-radius:2px;background:#bf8349;box-shadow:0 0 6px #f4c778,0 0 0 1px #fff8;animation:dockScan 1.65s ease-in-out infinite alternate}
+ @keyframes dockScan{from{transform:translateY(4px)}to{transform:translateY(52px)}}
+}
 @media(max-width:740px){
- .uploadDock{left:10px;right:10px;max-width:unset;bottom:calc(78px + env(safe-area-inset-bottom));gap:7px}
- .uploadDock div{flex:1}
+ .uploadDock,.uploadDock.processing{width:auto;left:10px;right:10px;max-width:unset;bottom:calc(78px + env(safe-area-inset-bottom));gap:7px}
+ .uploadDock div{flex:1;max-width:none}
  .accountProfile{gap:9px}
  .lookRule summary{font-size:14px;gap:6px}
  .lookRule summary small{max-width:100px}
@@ -297,6 +310,7 @@ dialog:has(#openSale)::backdrop{backdrop-filter:none;-webkit-backdrop-filter:non
 .renewArt{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 18px;background:var(--sand);border-radius:18px;font-size:14px;margin-bottom:20px}
 .renewArt .secondary{min-height:42px;width:auto;padding:8px 14px}
 .awaitingArt{display:grid;place-items:center;gap:6px;color:var(--quiet);align-self:center}
+.renewName{overflow-wrap:anywhere}
 .repairList{max-height:28vh;overflow:auto;line-height:1.55;font-size:14px;padding-left:22px}
 
 body dialog#fl-tour.liveTour[open]{display:block;position:fixed;inset:0;background:transparent;pointer-events:auto;width:100%;height:100%;max-height:none;max-width:none;margin:0;padding:0;transform:none;border:0;box-shadow:none;overflow:hidden;animation:none}
@@ -310,6 +324,25 @@ body dialog#fl-tour.liveTour::backdrop{background:transparent;backdrop-filter:no
 .dayAvatar.fl-await{width:min(36vw,210px);flex-shrink:0}.dayAvatar.fl-await img{width:100%;height:100%;object-fit:contain}
 .fl-rail img{height:clamp(42px,8vw,82px);aspect-ratio:1;object-fit:contain}
 .tile .fl-ready{width:80%;height:80%;object-fit:contain}
-.renewPhoto{display:grid;gap:10px;font-size:14px;font-weight:600;min-width:0}
-.renewPhoto input{width:100%;min-width:0;font:inherit}
-.renewPhoto img{width:100%;height:100px;object-fit:contain}
+.renewPhotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#fitting .renewPhoto{position:relative;display:grid;justify-items:center;align-content:center;gap:6px;min-height:112px;background:var(--sand);border:1px dashed var(--fog);border-radius:16px;padding:8px;font-size:13px;font-weight:600;cursor:pointer;text-align:center}
+.renewPhoto:focus-within{outline:2px solid var(--coffee)}
+.renewPhoto input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.renewPhoto img{width:100%;height:74px;object-fit:contain}
+.renewPhoto:has(img[hidden]):before{content:"+";font-size:22px;font-weight:400}
+.renewPhotos button{width:100%}
+
+/* Match the original Mac wardrobe. A single flat lay opens in the detail
+   view, while on hover the folded and open photos rotate into each other. */
+.product .tile{perspective:none}
+.product .tile .folded:not(.derived){width:63%;height:63%;translate:0 3%;transition:.55s}
+.product .tile .openpiece{width:70%;height:70%;clip-path:none;transform:scale(.8) rotateX(40deg);transition:.55s}
+@media(hover:hover){
+ .product:hover .tile .folded{transform:scale(.9) rotateX(-50deg);opacity:0}
+ .product:hover .tile .openpiece{transform:none;opacity:1;clip-path:none}
+}
+.product:focus-visible .tile .folded{transform:scale(.9) rotateX(-50deg);opacity:0}
+.product:focus-visible .tile .openpiece{transform:none;opacity:1;clip-path:none}
+.unfold .folded{display:none;animation:none}
+.unfold .openpiece{animation:unfold .72s ease-out}
+.unfold .backprint{animation:enter .25s ease-out .65s backwards}
