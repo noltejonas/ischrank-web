@@ -201,7 +201,7 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
 .scanDemo {position:absolute;inset:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 42% 35%,#fffdf7 0,#f6eee2 45%,#dfcdb7 112%)}
 .scanDemo:after{content:"";position:absolute;inset:0;background:radial-gradient(#9b72472e 1px,transparent 1px);background-size:22px 22px;z-index:-1;mask-image:linear-gradient(100deg,#000,transparent 35%,transparent 65%,#000)}
 .demoTurn{position:absolute;height:82%;width:61%;left:10%;bottom:9%}
-.demoTurn img,.siteLenn img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:0}
+.demoTurn img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:0}
 .demoTurn img{object-position:center bottom}
 .demoTurn .view0{animation:viewFront 8s steps(1,end) infinite}
 .demoTurn .view1{animation:viewQuarter 8s steps(1,end) infinite}
@@ -230,14 +230,8 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
 #first-look .fl-shell .fl-body h1 em{color:#ac6439;font-weight:500;letter-spacing:-.06em}
 #first-look .fl-shell .fl-body h1{font-weight:725;letter-spacing:-.066em}
 [data-theme=dark] #first-look .fl-shell .fl-body h1 em{color:#f2bb8d}
-#first-look .fl-stories{margin-top:14px;display:grid;grid-template-columns:38px minmax(0,1fr) 45px;align-items:start;gap:12px;background:var(--sand);padding:16px;border-radius:20px;animation:tryLook .45s}
-#first-look .fl-stories p{margin:4px 0;font-size:14px;line-height:1.35}
-.fl-stories>img{width:45px;height:64px;object-fit:contain;align-self:center;animation:tryLook .38s}
 .miniLenn{display:inline-block;position:relative;overflow:hidden;border-radius:50%;background:#e2c8a9;width:39px;height:39px;flex:none}
 .miniLenn img{position:absolute;top:0;left:-42%;width:184%;height:auto;max-width:none;transform-origin:center top}
-.storyControls{display:flex;gap:8px;align-items:center;font-size:12px}
-#first-look .storyControls button{display:flex;align-items:center;color:var(--coffee);font-size:13px;font-weight:650}
-#first-look .storyControls button:last-child{margin-left:auto}
 #fl-tour .miniLenn{float:left;margin:8px 12px 3px 0}
 #fl-tour .fl-controls{clear:both}
 #fl-tour[data-step="2"] .fl-ring:after{display:none}
@@ -250,23 +244,26 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
 .shopBuild h2{font-size:clamp(26px,3vw,40px);margin:0;letter-spacing:-.05em}
 .shopBuild p{margin:0}
 .shopBuild .secondary{width:auto;padding-inline:24px}
-.siteStage{position:relative;width:min(560px,100%);aspect-ratio:480/262;background:radial-gradient(ellipse,#f6d69d44,transparent 72%)}
+.siteStage{position:relative;width:min(560px,100%);aspect-ratio:540/310;background:radial-gradient(ellipse,#f6d69d44,transparent 72%)}
 .siteStage svg{display:block;width:100%;height:100%;overflow:hidden}
-.siteLenn{position:absolute;left:22%;width:22%;height:80%;bottom:8%;transform:scaleX(-1)}
-.siteLenn img:nth-child(1){animation:buildFront 5s steps(1,end) infinite}
-.siteLenn img:nth-child(2){animation:buildQuarter 5s steps(1,end) infinite}
-.siteLenn img:nth-child(3){animation:buildSide 5s steps(1,end) infinite}
-.siteLift{animation:deliver 5s ease infinite}
-.siteLamp{animation:flash 1.2s ease-in-out infinite alternate}
-@keyframes flash{from{filter:drop-shadow(0 0 7px orange)}to{opacity:.52}}
-@keyframes buildFront{0%,75%,100%{opacity:1}14%{opacity:0}}
-@keyframes buildQuarter{0%,100%{opacity:0}14%,70%{opacity:1}20%,75%{opacity:0}}
-@keyframes buildSide{0%,70%,100%{opacity:0}20%{opacity:1}}
-@keyframes deliver{0%,100%{transform:translate(48px,-63px)}40%,60%{transform:translate(-18px,-14px)}}
+.siteStage .siteHead{transform-origin:201px 85px;animation:siteNod 5.2s ease-in-out infinite}
+.siteStage .siteEyes{transform-origin:226px 66px;animation:siteBlink 5.2s ease-in-out infinite}
+.siteStage .siteKeys{transform-origin:210px 157px;animation:siteType .45s ease-in-out infinite}
+.siteStage .siteFarKeys{transform-origin:246px 152px;animation:siteType .57s -.32s ease-in-out infinite}
+.siteStage .sitePing{transform-origin:306px 116px;animation:siteNotice 5.2s ease-out infinite}
+.siteStage .siteSteam{animation:siteRise 3.2s ease-out infinite}
+.siteStage .siteLamp{animation:siteFlash 1.15s ease-in-out infinite}
+.siteStage .siteCloud{animation:siteBreeze 8s ease-in-out infinite alternate}
+.siteStage .siteHoist{animation:siteLift 5.2s ease-in-out infinite;clip-path:inset(0 0 0 0)}
+@keyframes siteNod{0%,30%,100%{transform:rotate(5deg)}15%,43%{transform:rotate(8deg)}57%,71%{transform:rotate(-6deg)}83%{transform:rotate(3deg)}}
+@keyframes siteBlink{0%,17%,22%,62%,67%,100%{transform:scaleY(1)}19%,64%{transform:scaleY(.08)}}
+@keyframes siteType{0%,50%,100%{transform:rotate(1deg)}23%{transform:rotate(-5deg)}77%{transform:rotate(-3deg)}}
+@keyframes siteNotice{0%,44%,69%,100%{opacity:0;transform:scale(.7)}51%,60%{opacity:1;transform:scale(1)}}
+@keyframes siteRise{0%{opacity:0;transform:translateY(4px)}35%{opacity:.68}100%{opacity:0;transform:translate(5px,-11px)}}
+@keyframes siteFlash{0%,65%,100%{opacity:.06}25%,40%{opacity:1}}
+@keyframes siteBreeze{to{transform:translateX(19px)}}
+@keyframes siteLift{0%,100%{transform:translateY(0)}40%,56%{transform:translateY(-21px)}}
 @media(max-width:660px){
- #first-look .fl-stories{grid-template-columns:32px 1fr;padding:12px;gap:9px}
- #first-look .fl-stories .miniLenn{width:32px;height:32px}
- .fl-stories>img{display:none}
  #first-look [data-page="3"] .fl-visual{height:20dvh}
  #first-look [data-page="3"] h1{font-size:30px}
  .helpTabs button{font-size:13px;padding:8px 12px}
@@ -276,12 +273,12 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
  #fl-tour .fl-tip .fl-controls button.fl-main{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
- .scanDemo *, .siteStage *, .uploadDock *, .lookMini canvas,.fl-stories *,.shoeArt,.unfold img{animation:none!important;transition:none!important}
- .demoTurn .view0,.siteLenn img:first-child{opacity:1}
+ .scanDemo *, .siteStage *, .uploadDock *, .lookMini canvas,.shoeArt,.unfold img{animation:none!important;transition:none!important}
+ .demoTurn .view0{opacity:1}
  .demoBeam{display:none}
 }
 
-.demoRack img,.siteLift image,.fl-stories img:not(.miniLenn img){mix-blend-mode:multiply}
+.demoRack img{mix-blend-mode:multiply}
 #fl-tour .fl-tip{background:var(--page)}
 dialog:has(#openSale)::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none;background:#22160966}
 
@@ -293,3 +290,18 @@ dialog:has(#openSale)::backdrop{backdrop-filter:none;-webkit-backdrop-filter:non
 .renewArt .secondary{min-height:42px;width:auto;padding:8px 14px}
 .awaitingArt{display:grid;place-items:center;gap:6px;color:var(--quiet);align-self:center}
 .repairList{max-height:28vh;overflow:auto;line-height:1.55;font-size:14px;padding-left:22px}
+
+body dialog#fl-tour.liveTour[open]{display:block;position:fixed;inset:0;background:transparent;pointer-events:auto;width:100%;height:100%;max-height:none;max-width:none;margin:0;padding:0;transform:none;border:0;box-shadow:none;overflow:hidden;animation:none}
+body dialog#fl-tour.liveTour::backdrop{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+#fl-tour.liveTour .fl-controls{display:flex;align-items:center;gap:8px}
+#fl-tour.liveTour .tour-status{clear:both;display:flex;align-items:center;gap:9px;font-size:12px;line-height:1.35;color:var(--quiet);padding:10px 0;margin-bottom:5px;border-top:1px solid var(--fog)}
+#fl-tour .tour-status button{font-size:12px;min-height:28px;margin-left:auto;white-space:nowrap}
+#fl-tour .tour-status i{flex-shrink:0}
+#fl-tour .tour-status [hidden],#fl-tour .tour-status[hidden]{display:none}
+.fl-await,.fl-rail{display:flex;align-items:center;justify-content:center;gap:8px}
+.dayAvatar.fl-await{width:min(36vw,210px);flex-shrink:0}.dayAvatar.fl-await img{width:100%;height:100%;object-fit:contain}
+.fl-rail img{height:clamp(42px,8vw,82px);aspect-ratio:1;object-fit:contain}
+.tile .fl-ready{width:80%;height:80%;object-fit:contain}
+.renewPhoto{display:grid;gap:10px;font-size:14px;font-weight:600;min-width:0}
+.renewPhoto input{width:100%;min-width:0;font:inherit}
+.renewPhoto img{width:100%;height:100px;object-fit:contain}
