@@ -1,0 +1,665 @@
+.accountBox {
+  margin: clamp(20px, 7vh, 100px) auto;
+  width: min(410px, 100%);
+  padding: 18px 0;
+}
+.accountBox h1 {
+  font-size: clamp(30px, 5vw, 41px);
+  letter-spacing: -0.05em;
+}
+.accountBox a {
+  text-align: center;
+}
+.accountBox [role="status"] {
+  color: #96472e;
+}
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  min-height: 100dvh;
+}
+header {
+  padding-top: calc(12px + env(safe-area-inset-top));
+}
+main {
+  padding-bottom: calc(110px + env(safe-area-inset-bottom));
+}
+#sync:not([hidden]) {
+  top: calc(8px + env(safe-area-inset-top)) !important;
+}
+.blank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 24px 12px;
+}
+.blank > svg,
+.welcome .dayAvatar svg {
+  color: #957152;
+}
+.blank {
+  padding: 10vh 20px;
+}
+.blank p {
+  max-width: 380px;
+}
+.accountBox button {
+  justify-content: center;
+}
+.accountBox a,
+.planLink {
+  color: inherit;
+}
+.accountBox input,
+.accountBox form label {
+  width: 100%;
+}
+.accountBox {
+  padding-top: calc(20px + env(safe-area-inset-top));
+}
+.danger {
+  background: #faede6;
+  color: #973c26;
+  border-radius: 14px;
+  padding: 14px;
+  justify-content: center;
+}
+.welcome .dayAvatar {
+  align-items: center;
+}
+.welcome .dayAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.avatarPreview,
+#sample img,
+#fitting canvas {
+  display: block;
+  max-height: 37dvh;
+  max-width: 100%;
+  margin: auto;
+  border-radius: 18px;
+  object-fit: contain;
+}
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.checks label,
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-direction: row;
+}
+.checks input,
+.tick input {
+  width: auto;
+}
+.scene #view {
+  overflow: hidden;
+}
+.scene.full #view {
+  top: env(safe-area-inset-top);
+}
+.scene #view canvas {
+  transition: transform 0.28s;
+}
+.scene.full .stagebar {
+  top: calc(10px + env(safe-area-inset-top));
+}
+#piece .flex > * {
+  min-width: 0;
+}
+input:not([type="checkbox"]),
+textarea,
+select {
+  font-size: 16px;
+  scroll-margin: 20px;
+  max-width: 100%;
+  min-width: 0;
+}
+dialog {
+  max-width: calc(100vw - 20px);
+  max-height: calc(
+    94dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+  );
+}
+dialog p,
+.accountBox,
+main h1,
+main h2,
+main h3,
+.resaleForm p {
+  overflow-wrap: anywhere;
+}
+input[type="color"] {
+  height: 46px;
+}
+.profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#listing {
+  display: grid;
+  gap: 12px;
+}
+.photos {
+  flex-wrap: wrap;
+}
+.notice {
+  color: #a24523;
+}
+.studio canvas {
+  touch-action: none;
+}
+.scene .stagebar {
+  pointer-events: none;
+}
+.scene .stagebar button {
+  pointer-events: auto;
+}
+@media (max-width: 800px) {
+  header nav {
+    padding-bottom: calc(9px + env(safe-area-inset-bottom)) !important;
+  }
+  header {
+    padding-top: calc(10px + env(safe-area-inset-top)) !important;
+  }
+  .welcome.dayCard .dayAvatar {
+    height: 245px;
+  }
+  .welcome .dayText {
+    padding: 14px 18px 22px;
+  }
+  .layout,
+  .row,
+  .stack,
+  .resaleForm,
+  .lookGrid,
+  .control,
+  .dayText,
+  .calendar,
+  .listing,
+  .gallery {
+    min-width: 0;
+  }
+  #listing .flex > * {
+    min-width: 0;
+    flex: 1;
+  }
+  .calendar button {
+    min-width: 0;
+  }
+  .dayActions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .dayActions button {
+    white-space: normal;
+  }
+  .intro h1 {
+    max-width: 70vw;
+  }
+  .intro .weather {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 410px) {
+  .heading h1 {
+    font-size: clamp(23px, 6.6vw, 27px);
+  }
+  .heading button {
+    padding: 10px 11px;
+  }
+  .gallery .layerTabs {
+    overflow-x: auto;
+  }
+  .intro .weather span {
+    display: none;
+  }
+  .calendar button {
+    padding: 4px;
+  }
+  .lookGrid {
+    gap: 10px;
+  }
+  .stagebar button {
+    max-width: 140px;
+  }
+  .dayText h2 {
+    font-size: 24px;
+  }
+  .blank {
+    padding: 34px 12px;
+  }
+
+  .layout.dressing {
+    max-width: 100%;
+  }
+  .washRow,
+  .planChoice,
+  .careLine {
+    flex-wrap: wrap;
+  }
+  .row {
+    gap: 8px;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+:root[data-theme="dark"]
+  :is(body, header, header nav, dialog, main, .accountBox) {
+  background: #171714 !important;
+  color: #f8f6f1 !important;
+}
+:root[data-theme="dark"]
+  :is(
+    body
+      :is(
+        h1,
+        h2,
+        h3,
+        b,
+        strong,
+        .left,
+        .product,
+        .lookCard,
+        .brand,
+        .profile,
+        .weather,
+        .newfit,
+        .chip,
+        .planLink,
+        .menuBtn,
+        .pick,
+        .round,
+        .sortPick,
+        .season,
+        .sectionLinks button,
+        header button,
+        nav button,
+        button:not(.primary),
+        input,
+        select,
+        textarea,
+        .calendar button,
+        label
+      )
+  ) {
+  color: #f8f6f1 !important;
+}
+:root[data-theme="dark"]
+  :is(
+    body :is(p, small, .muted, .mixhint, label, .dayText p, .eyebrow, .rating)
+  ) {
+  color: #c6bdb0 !important;
+}
+:root[data-theme="dark"]
+  :is(
+    body
+      :is(
+        .box,
+        .listing,
+        .control,
+        .dayCard,
+        .washRow,
+        .find,
+        .sortPick,
+        .season,
+        select,
+        textarea,
+        input,
+        .round,
+        .chip,
+        .soft,
+        .secondary,
+        .dayLinks,
+        .offer,
+        .calendar button,
+        .favorites,
+        .sectionLinks button,
+        .danger,
+        .planChoice,
+        .newfit,
+        .resaleForm
+      )
+  ) {
+  background: #2b2926 !important;
+  border-color: #494640 !important;
+}
+:root[data-theme="dark"]
+  :is(
+    body
+      :is(.primary, button.on, nav .on, .calendar .on, .sectionLinks button.on)
+  ) {
+  background: #eee9e0 !important;
+  color: #211f1a !important;
+}
+:root[data-theme="dark"]
+  :is(
+    body
+      :is(
+        .stagebar button,
+        .tile,
+        .rating,
+        .swatch,
+        .sample,
+        .unfold,
+        .lookFrame,
+        .resaleVisual,
+        .dayAvatar,
+        .mini,
+        .thumb
+      )
+  ) {
+  background: #ebe7df !important;
+  color: #28231f !important;
+}
+:root[data-theme="dark"] :is(body :is(.chip, .primary) small) {
+  color: inherit !important;
+}
+:root[data-theme="dark"] :is(.accountBox [role="status"]) {
+  color: #e8a78d;
+}
+:root[data-theme="dark"] :is(.lookCard strong, .lookCard small) {
+  background: transparent !important;
+}
+:root[data-theme="dark"] :is(.swatch.chosen) {
+  box-shadow: 0 0 0 2px #f7f6f2;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition: none !important;
+  }
+}
+
+#offline:not([hidden]) {
+  position: relative;
+  display: block;
+  background: #45382c;
+  color: #fff;
+  padding: 9px 16px;
+  font-size: 13px;
+  text-align: center;
+  z-index: 5;
+  pointer-events: none;
+}
+.legal {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.legal a {
+  text-decoration: underline;
+  color: inherit;
+}
+dialog {
+  max-height: calc(
+    94dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+  );
+}
+.accountBox .tick input {
+  width: auto;
+}
+.accountBox form label {
+  display: grid;
+  gap: 6px;
+}
+.accountBox form label.tick {
+  display: flex;
+}
+
+.calendar .dot:after {
+  width: 5px;
+  height: 5px;
+  bottom: 3px;
+  left: calc(50% - 2.5px);
+}
+.calendar button {
+  min-height: 39px;
+}
+.accountBox label.tick {
+  font-size: 14px;
+}
+.dayAvatar:has(.mini) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.accountBox .flex {
+  justify-content: center;
+}
+.accountBox button:disabled {
+  opacity: 0.55;
+}
+:root[data-theme="dark"] :is(body .tile .rating) {
+  background: transparent !important;
+  color: #292724 !important;
+}
+:root[data-theme="dark"] :is(.calendar button:not(.on):hover) {
+  background: #494640;
+}
+:root[data-theme="dark"] :is(body .box :is(small, p)) {
+  color: #c6bdb0;
+}
+
+header:empty {
+  display: none;
+}
+header:empty + #offline:not([hidden]) {
+  padding-top: calc(10px + env(safe-area-inset-top));
+}
+:root[data-theme="dark"] :is(body .legend) {
+  color: #c6bdb0;
+}
+:root[data-theme="dark"] :is(body header .profile) {
+  background: #35312d !important;
+  color: #f8f6f1 !important;
+}
+
+:root {
+  color-scheme: light;
+}
+.accountBox #intro {
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.appearance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.appearance select {
+  width: auto;
+  min-height: 44px;
+  font-size: 16px;
+}
+.scene #view,
+.scene.full #view {
+  bottom: 0;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.scene.full #view {
+  bottom: env(safe-area-inset-bottom);
+}
+.scene #view canvas,
+.avatarStage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  touch-action: pan-y;
+}
+.scene #view:focus-visible,
+.avatarStage:focus-visible {
+  outline: 2px solid #996f4c;
+  outline-offset: -3px;
+  border-radius: inherit;
+}
+.avatarStage {
+  position: relative;
+  height: min(46dvh, 520px);
+  overflow: hidden;
+  background: radial-gradient(ellipse, #fff, #eeeae3);
+  border-radius: 24px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.avatarStage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.studioNotice {
+  position: absolute;
+  bottom: 10px;
+  left: 8%;
+  width: 84%;
+  font-size: 12px;
+  color: #392d25;
+  text-align: center;
+}
+.sampleActions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sampleActions button {
+  font-size: 13px;
+  border-radius: 20px;
+  padding: 8px 14px;
+}
+#sample {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  color: #776856;
+}
+#sample:not(:empty) {
+  border-radius: 20px;
+  background: #f2efe9;
+  padding: 16px;
+}
+#sample:empty + .sampleActions {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene #view canvas {
+    transition: none;
+  }
+}
+#rearSample:not(:empty) {
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: #f2efe9;
+  color: #776856;
+  padding: 16px;
+  font-size: 13px;
+}
+#rearSample:empty + #sampleActions,
+#rearSample:empty + .sampleActions {
+  display: none;
+}
+#rearSample img {
+  max-height: 23dvh;
+  max-width: 100%;
+  object-fit: contain;
+}
+.scene #view canvas {
+  animation: wearIn 200ms ease-out;
+}
+@keyframes wearIn {
+  from {
+    opacity: 0.48;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene #view canvas {
+    animation: none;
+  }
+}
+.firstAvatar {
+  height: 100%;
+  aspect-ratio: 580/1060;
+  cursor: grab;
+  overflow: hidden;
+  touch-action: pan-y;
+  position: relative;
+}
+.firstAvatar canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  touch-action: pan-y;
+}
+.viewProgress:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  margin: 10px auto;
+  font-size: 13px;
+  font-weight: 600;
+  background: #f0e9dd;
+  color: #64472e;
+}
+.viewProgress:not([hidden])::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a47a51;
+}
+.studioOpt {
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+  align-items: flex-start;
+}
+.viewRow {
+  display: grid;
+  gap: 8px;
+  padding: 15px 0;
+  border-bottom: 1px solid #94867940;
+}
+.viewRow .row {
+  flex-wrap: wrap;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.viewRow .row span {
+  font-size: 13px;
+}
+.viewRow button.planLink {
+  justify-self: start;
+}
+.studioOpt[hidden],
+.viewProgress[hidden] {
+  display: none !important;
+}
