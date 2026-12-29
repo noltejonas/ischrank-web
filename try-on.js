@@ -1,10 +1,57 @@
-window.lookPreview=(photo="",example=!1)=>{const personal=!!photo;return`<div class="scanDemo${personal?" scanOwn":example?" demoExample":""}" role="img" aria-label="${personal?"Dein Foto und die erkannten Kleidungsst\xFCcke":"Beispiel mit Spiegelbild, drehbarem Avatar, T-Shirt, Hose und Sneakern"}">
+window.lookPreview=(example=!1)=>`<div class="scanDemo${example?" demoExample":""}" role="img" aria-label="Beispiel mit Spiegelbild, drehbarem Avatar, T-Shirt, Hose und Sneakern">
     <div class="demoFloor"></div><div class="demoFrame"><i></i><i></i><i></i><i></i></div>
-    <div class="demoTurn${personal?" fl-portrait":""}">${personal?'<img alt="" class="ownCut">':'<div class="demoViews">'+[0,1,2,3,4,3,2,1].map(i=>'<img alt="" src="look/scan-'+i+'.webp">').join("")+"</div>"}</div>
-    ${personal||example?'<div class="scanOriginal"><img alt="" src="'+(photo||"look/scan-photo.webp")+'"></div>':""}
+    <div class="demoTurn"><div class="demoViews">${[0,1,2,3,4,3,2,1].map(i=>'<img alt="" src="look/scan-'+i+'.webp">').join("")}</div></div>
+    ${example?'<div class="scanOriginal"><img alt="" src="look/scan-photo.webp"></div>':""}
     <div class="demoBeam"></div>
-    <div class="demoRack">${personal?"":["tee","pants","shoe"].map((n,i)=>'<div style="--i:'+i+'"><img alt="" src="look/scan-'+n+'.webp"><b>\u2713</b></div>').join("")}</div>
-  </div>`},window.lookHost=()=>'<span aria-hidden="true" class="miniLenn"><img alt="" src="look/city0.webp"></span>',window.buildShop=()=>`<section class="shopBuild">
+    <div class="demoRack">${["tee","pants","shoe"].map((n,i)=>'<div style="--i:'+i+'"><img alt="" src="look/scan-'+n+'.webp"><b>\u2713</b></div>').join("")}</div>
+  </div>`,window.lookMachine=photo=>`<div class="scanDemo scanOwn" role="img" aria-label="Dein Foto wird als Ganzes eingelesen. Dein Look entsteht.">
+  <svg viewBox="0 0 400 540" aria-hidden="true">
+    <defs>
+      <linearGradient id="boxFace" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset=".76" stop-color="#f6eee2"/><stop offset="1" stop-color="#d9c4ad"/></linearGradient>
+      <linearGradient id="boxTop" x2="0" y2="1"><stop stop-color="#ebdccc"/><stop offset=".82" stop-color="#fffdf7"/><stop offset="1" stop-color="#d6bda1"/></linearGradient>
+      <linearGradient id="boxGlass" x2=".95" y2=".2"><stop stop-color="#4f3d30"/><stop offset=".55" stop-color="#2b231e"/><stop offset="1" stop-color="#3d322a"/></linearGradient>
+      <radialGradient id="boxLight"><stop stop-color="#ffbf64" stop-opacity=".85"/><stop offset="1" stop-color="#ffb562" stop-opacity="0"/></radialGradient>
+      <radialGradient id="boxShade"><stop stop-color="#6e4528" stop-opacity=".48"/><stop offset="1" stop-color="#815d3f" stop-opacity="0"/></radialGradient>
+      <clipPath id="feedSlot"><rect width="400" height="292"/></clipPath>
+      <path id="boxSpark" d="M0-15Q1-2 12 0Q1 2 0 15Q-2 2-12 0Q-2-2 0-15" fill="#c98747"/>
+    </defs>
+    <ellipse cx="200" cy="466" rx="196" ry="31" fill="url(#boxShade)"/>
+    <g class="machineMagic">
+      <g fill="none" stroke="#cf9962">
+        <circle cx="200" cy="153" r="95" stroke-dasharray="2 7" class="magicOrbit"/>
+        <circle cx="200" cy="153" r="72" stroke-opacity=".38" fill="#fffdf7" fill-opacity=".72"/>
+      </g>
+      <g class="magicHanger" fill="none" stroke="#a66837" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M188 132a12 12 0 1 1 19 10q-7 4-7 10l-38 23q-6 5 1 6h74q7-1 1-6l-38-23"/>
+      </g>
+      <use href="#boxSpark" x="262" y="97"/><use href="#boxSpark" x="134" y="205"/>
+      <circle cx="105" cy="153" r="4" fill="#de985b"/><circle cx="282" cy="201" r="3" fill="#b98453"/>
+    </g>
+    <rect x="76" y="436" width="248" height="29" rx="10" fill="#90755c"/>
+    <path d="M44 323 68 277Q73 266 90 266H310Q327 266 332 277L356 323V402H44Z" fill="url(#boxTop)" stroke="#d7bea1"/>
+    <rect x="91" y="284" width="218" height="15" rx="7.5" fill="#c3a584"/>
+    <rect x="94" y="286" width="212" height="11" rx="5.5" fill="#49372a"/>
+    <g clip-path="url(#feedSlot)">
+      <g class="machinePhoto">
+        <rect x="120" y="32" width="160" height="220" rx="9" fill="#fff" stroke="#f1e7db"/>
+        <rect x="129" y="41" width="142" height="194" rx="3" fill="#f3efe9"/>
+        <image href="${photo}" x="129" y="41" width="142" height="194" preserveAspectRatio="xMidYMid meet"/>
+      </g>
+    </g>
+    <ellipse class="slotLight" cx="200" cy="293" rx="134" ry="18" fill="url(#boxLight)"/>
+    <path d="M103 294H297" stroke="#ffdaa3" stroke-width="2" stroke-linecap="round"/>
+    <rect x="42" y="310" width="316" height="146" rx="29" fill="url(#boxFace)" stroke="#d4bda5"/>
+    <path d="M51 324Q58 313 74 313H326Q342 313 349 324" fill="none" stroke="#fff" stroke-width="2"/>
+    <rect x="68" y="339" width="264" height="71" rx="18" fill="url(#boxGlass)" stroke="#d9c7b5" stroke-width="3"/>
+    <g fill="none" stroke="#f6d2a4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m93 366 18-9 18 9-18 9zM93 374l18 9 18-9m-36 8 18 9 18-9"/>
+    </g>
+    <g fill="#ffc77d">
+      ${[0,1,2].map(i=>`<g class="boxLamp" style="--n:${i}"><circle cx="${261+i*21}" cy="375" r="13" fill="url(#boxLight)"/><circle cx="${261+i*21}" cy="375" r="4"/></g>`).join("")}
+    </g>
+    <path d="M166 427H234" stroke="#bca285" stroke-dasharray="3 5" stroke-width="6"/>
+  </svg>
+</div>`,window.lookHost=()=>'<span aria-hidden="true" class="miniLenn"><img alt="" src="look/city0.webp"></span>',window.buildShop=()=>`<section class="shopBuild">
   <div class="siteStage" role="img" aria-label="Lenn sitzt auf einer Holzkiste auf der Baustelle und tippt auf seinem Laptop. Ein Kran hebt ein Paket.">
     <svg viewBox="0 0 540 310" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
       <defs>

@@ -223,7 +223,6 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
 .scanDemo:after{content:"";position:absolute;inset:0;background:radial-gradient(#9b72472e 1px,transparent 1px);background-size:22px 22px;z-index:-1;mask-image:linear-gradient(100deg,#000,transparent 35%,transparent 65%,#000)}
 .demoTurn{position:absolute;height:82%;width:61%;left:10%;bottom:9%;overflow:hidden}
 .demoTurn img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
-.demoTurn .ownCut{opacity:0}
 .demoViews{display:flex;width:100%;height:100%;animation:turnSheet 8s steps(1,end) infinite}
 .demoViews img{flex:0 0 100%;min-width:0}
 .demoViews img:nth-child(n+6){transform:scaleX(-1)}
@@ -261,19 +260,18 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
 @keyframes scanReveal{0%,11%{clip-path:inset(0);opacity:1}36%,96%{clip-path:inset(100% 0 0);opacity:1}96.1%{clip-path:inset(0);opacity:0}100%{clip-path:inset(0);opacity:1}}
 @keyframes pullPiece{0%,39%{opacity:0;transform:translate(-175%,var(--rise)) scale(.45)}49%{opacity:1;transform:scale(1.05) rotate(-3deg)}55%,84%{opacity:1;transform:none}89%,100%{opacity:0;transform:translateY(-13px) scale(.93)}}
 @keyframes demoScan{0%,8%,100%{opacity:0;top:9%}11%{opacity:1;top:9%}36%{opacity:1;top:91%}39%,99%{opacity:0;top:91%}}
-.scanOwn .scanOriginal{animation:sendPhoto .6s ease-out both}
-.scanOwn .scanOriginal img{box-shadow:none}
-.scanOwn.hasCut .demoRack{animation:sendPhoto .5s ease-out .5s backwards}
-.scanOwn:not(.hasCut) .demoRack{visibility:hidden}
-.scanOwn .demoBeam{animation:readPhoto 2.6s ease-in-out infinite alternate}
-.scanOwn .demoTurn.fl-portrait{inset:9% 29% 9% 10%}
-.scanOwn.hasCut .ownCut{opacity:1;animation:sendPhoto .7s ease-out}
-.scanOwn.hasCut .scanOriginal{animation:liftPhoto .75s ease-in forwards}
-.scanOwn .demoRack>div{animation:liftCrop .65s cubic-bezier(.18,.76,.26,1) calc(var(--i)*.26s) both}
-@keyframes readPhoto{0%{top:9%;opacity:0}16%,84%{opacity:1}100%{top:91%;opacity:0}}
-@keyframes sendPhoto{from{transform:translateY(12%) scale(.87);opacity:0}to{transform:none;opacity:1}}
-@keyframes liftPhoto{from{clip-path:inset(0)}to{clip-path:inset(100% 0 0);opacity:0}}
-@keyframes liftCrop{from{opacity:0;transform:translate(-170%,var(--rise)) scale(.55)}to{opacity:1;transform:none}}
+.scanOwn>svg{display:block;width:100%;height:100%}
+.machinePhoto{transform-origin:200px 142px;filter:drop-shadow(0 6px 9px #70472230);animation:feedPhoto 3.5s cubic-bezier(.44,.02,.44,1) both}
+.machineMagic{opacity:0;animation:openMagic .7s ease-out 3.25s forwards}
+.magicHanger{animation:floatHanger 3.4s ease-in-out infinite}
+.magicOrbit{transform-origin:200px 153px;animation:spinOrbit 32s linear infinite}
+.slotLight{animation:readGlow 2s ease-in-out infinite alternate}
+.boxLamp{animation:readGlow 1.45s ease-in-out calc(var(--n)*.21s) infinite}
+@keyframes feedPhoto{0%{opacity:0;transform:translateY(-21px) rotate(-8deg)}17%,37%{opacity:1;transform:rotate(-5deg)}52%{transform:translateY(8px)}70%{transform:translateY(65px)}100%{transform:translateY(275px)}}
+@keyframes openMagic{from{transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes floatHanger{50%{transform:translateY(-7px)}}
+@keyframes spinOrbit{to{transform:rotate(360deg)}}
+@keyframes readGlow{0%,100%{opacity:.26}45%{opacity:1}}
 #first-look .fl-shell .fl-body h1 em{color:#ac6439;font-weight:500;letter-spacing:-.06em}
 #first-look .fl-shell .fl-body h1{font-weight:725;letter-spacing:-.066em}
 [data-theme=dark] #first-look .fl-shell .fl-body h1 em{color:#f2bb8d}
@@ -311,7 +309,7 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
 @keyframes siteBreeze{to{transform:translateX(19px)}}
 @keyframes siteLift{0%,100%{transform:translateY(0)}40%,56%{transform:translateY(-21px)}}
 @media(max-width:660px){
- body #first-look [data-page="3"] .fl-visual{height:clamp(200px,40dvh,385px)}
+ body #first-look [data-page="3"] .fl-visual{height:clamp(185px,33dvh,350px)}
  #first-look [data-page="3"] h1{font-size:30px}
  .helpTabs button{font-size:13px;padding:8px 12px}
  .demoRack{width:min(20%,8vh);right:12%}
@@ -322,7 +320,7 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
 }
 @media(prefers-reduced-motion:reduce){
  .scanDemo *, .siteStage *, .uploadDock, .uploadDock *, .lookMini canvas,.shoeArt,.unfold img{animation:none!important;transition:none!important}
- .demoBeam,.scanDemo:not(.scanOwn) .scanOriginal,.scanOwn.hasCut .scanOriginal{display:none}
+ .demoBeam,.scanDemo .scanOriginal{display:none}
 }
 
 .demoRack img{mix-blend-mode:multiply}
@@ -350,8 +348,20 @@ body dialog#fl-tour.liveTour::backdrop{background:transparent;backdrop-filter:no
 .dayAvatar.fl-await{width:min(36vw,210px);flex-shrink:0}.dayAvatar.fl-await img{width:100%;height:100%;object-fit:contain}
 .fl-rail img{height:clamp(42px,8vw,82px);aspect-ratio:1;object-fit:contain}
 .tile .fl-ready{width:80%;height:80%;object-fit:contain}
-#first-look .fl-scanState{display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px;color:var(--coffee);margin-bottom:20px}
-.fl-scanState i,.fl-build>i{flex-shrink:0}
+#first-look .fl-scanState{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;font-size:14px;min-height:44px;color:var(--coffee);margin-bottom:20px}
+.fl-scanState time{font-variant-numeric:tabular-nums}
+.fl-scanState progress{grid-column:1/-1;width:100%;height:6px;accent-color:var(--coffee);border:0;border-radius:6px;overflow:hidden}
+.fl-scanState progress::-webkit-progress-bar{background:var(--sand)}
+.fl-scanState progress::-webkit-progress-value{background:var(--coffee);border-radius:6px}
+#first-look .fl-wait{text-align:center;font-size:14px;padding:5px 0}
+.fl-sample .fl-await,.fl-build .dockPreview{color:var(--coffee)}
+.dayAvatar.fl-await:has(.fl-orbit):before{display:none}
+.fl-orbit{position:relative;display:grid;place-items:center;width:min(22vw,108px);aspect-ratio:1;border-radius:50%;background:#fbf5eb;box-shadow:0 6px 24px #a3734521}
+.fl-orbit:after{content:"";position:absolute;inset:-12%;border:2px solid #aa734328;border-top-color:#b6885d;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){.fl-orbit:after{animation:spinOrbit 2.8s linear infinite}}
+
+.fl-rail small{color:var(--quiet);line-height:1.45}
+.fl-build>i{flex-shrink:0}
 #fl-tour.liveTour[data-step="0"] .fl-ring{border-radius:50%}
 .guidePulse{position:fixed;pointer-events:none;z-index:4;border-radius:32px;box-shadow:0 0 0 3px #ffd6a7;background:#efb76d42;animation:pressTarget .38s ease-out both}
 .guidePulse:after{content:"";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:100%;border:3px solid #fff9ea;animation:pressWave .38s ease-out both}
