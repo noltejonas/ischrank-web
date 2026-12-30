@@ -3306,3 +3306,93 @@ main .planModes button{flex:none;padding-inline:24px;width:auto}
   .lookRule .weekDays{gap:3px}
   .lookRule .weekDays span{min-width:0;padding-inline:1px}
 }
+
+.styleIdeas .lookCard small {
+  white-space: normal;
+  line-height: 1.4;
+}
+.styleIdeas .lookCard strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#styleForm input:disabled + span {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.styleIdeas .lookGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  .styleIdeas .lookGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+#styleForm small, .mixReason {
+  color: var(--quiet);
+  line-height: 1.5;
+}
+.mixReason {
+  text-align: center;
+}
+.lookRating {
+  container-type: inline-size;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px;
+  background: var(--sand);
+  border-radius: 18px;
+  text-align: left;
+}
+.lookRating small {
+  line-height: 1.4;
+  color: var(--quiet);
+}
+.lookRating .planLink {
+  justify-self: center;
+  font-size: 13px;
+  padding: 6px;
+}
+.ratingScale {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+@container (min-width: 430px) {
+  .ratingScale {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
+.ratingScale button {
+  min-height: 44px;
+  padding: 0;
+  font-weight: 600;
+  background: var(--page);
+  border-radius: 12px;
+}
+.ratingScale button[aria-pressed="true"] {
+  color: var(--page);
+  background: var(--text);
+}
+.ratingScale button:focus-visible {
+  outline: 2px solid var(--coffee);
+  outline-offset: 2px;
+}
+.ratingPreview {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ratingEntry, .ratingEntry .grow {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ratingsLink {
+  margin: 15px auto 0;
+}
+.lookCard .ratedScore {
+  color: var(--coffee);
+}

@@ -39,6 +39,9 @@ body dialog#first-look[open]{display:block}
 #first-look button:disabled,.fl-change button:disabled{opacity:.46;cursor:default}
 #first-look .fl-consent {background:var(--sand);padding:15px;border-radius:18px;margin:0 0 16px}
 #first-look .fl-consent small {margin-top:0}
+#first-look .fl-body > label.tick {display:flex;align-items:flex-start;gap:10px;margin:12px 0 18px}
+#first-look .fl-body > label.tick small {margin:0}
+#first-look #fl-clean {flex:0 0 18px;width:18px;height:18px;margin:1px 0;accent-color:var(--text)}
 #first-look .fl-consent label {display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:450;margin-top:11px}
 #first-look input[type=checkbox]{width:19px;height:19px;margin:0;flex:none;accent-color:var(--coffee)}
 #first-look .fl-alert,#first-look .fl-session {font-size:13px;line-height:1.45;margin:10px 0 0;color:var(--quiet)}
