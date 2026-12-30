@@ -453,7 +453,12 @@ body dialog#fl-tour.liveTour::backdrop{background:transparent;backdrop-filter:no
  .uploadDock [data-try=question]{font-size:12px;padding:8px}
 }
 
-#training, #diagnosis { gap:14px; min-width:0 }
+#supportStatus {margin-left:auto;background:var(--sand);padding:4px 10px;border-radius:20px;font-size:13px;font-weight:600}
+#supporter .supportState {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;border-radius:16px;background:var(--sand);padding:14px 16px}
+#supporter .supportState span {font-size:13px}
+#supporter p {margin:0;font-size:15px;line-height:1.45}
+#supporter #supportConsent {font-size:14px}
+#supporter, #training, #diagnosis { gap:14px; min-width:0 }
 #training p, #training .tick, .web-auth .tick, #diagnosis .tick, #diagnosis p {font-size:.92rem;line-height:1.45}
 #training .tick, #diagnosis .tick {display:flex;align-items:flex-start;gap:10px}
 #training input[type=checkbox], #diagnosis input[type=checkbox]{flex:none;width:20px;height:20px;margin-top:1px}
