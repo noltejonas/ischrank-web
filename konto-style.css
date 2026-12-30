@@ -444,9 +444,6 @@ body dialog#fl-tour.liveTour::backdrop{background:transparent;backdrop-filter:no
 .uploadIssue .retryItem{grid-column:1/-1}
 .uploadIssue .retryPhoto,.uploadIssue .planLink{grid-column:1/-1;justify-self:start;margin-top:-10px;text-decoration:underline;text-underline-offset:3px}
 .uploadIssue .retryItem input{width:18px;height:18px;accent-color:var(--text)}
-.uploadIssue .reviewProduct{grid-column:1/-1;min-width:0;font-size:13px;font-weight:550}
-.reviewProduct summary{cursor:pointer;padding:9px 0}
-.uploadIssue .reviewProduct img{width:100%;height:auto;background:var(--paper,#fff)}
 @media(max-width:410px){
  .uploadDock:has([data-try=question]) .dockPreview{width:36px;height:44px}
  .uploadDock:has([data-try=question]) strong{font-size:12px}
