@@ -25,10 +25,14 @@ body dialog#first-look[open]{display:block}
 #first-look small {display:block;font-size:12px;line-height:1.5;font-weight:400;color:var(--quiet);margin-top:12px;text-wrap:pretty}
 #first-look #fl-profile {display:grid;gap:16px;margin:8px 0 0}
 #first-look label {display:grid;gap:8px;color:var(--text);font-size:14px;font-weight:550;line-height:1.4}
-#first-look input:not([type=file],[type=checkbox]){background:transparent;border-radius:15px;padding:12px 16px;font-size:16px;width:100%;min-width:0;min-height:51px;outline-offset:3px;border:1px solid color-mix(in srgb,var(--text) 20%,transparent)}
+#first-look input:not([type=file],[type=checkbox]),#first-look #fl-profile select{background:transparent;color:var(--text);border-radius:15px;padding:12px 16px;font-size:16px;width:100%;min-width:0;min-height:51px;outline-offset:3px;border:1px solid color-mix(in srgb,var(--text) 20%,transparent)}
+#first-look #fl-profile :is(select,input){margin:0}
+.avatarGender{position:relative}
+#first-look #fl-profile select,#avatar .avatarGender select{appearance:none;-webkit-appearance:none;padding-right:42px}
+.avatarGender::after{content:"";position:absolute;right:19px;bottom:23px;width:7px;height:7px;border:solid var(--text);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
 #first-look input[hidden]{display:none}
 #first-look button,#fl-tour button,.fl-change button{font-weight:570;letter-spacing:-.018em;padding:0;min-height:35px;color:var(--text);background:transparent;border:0}
-#first-look button.fl-main,#first-look button.fl-second,#fl-tour button.fl-main,.fl-change button.fl-main {
+#first-look button.fl-main,#first-look button.fl-second,#fl-tour button.fl-main,.fl-change button:is(.fl-main,.fl-second) {
   width:100%;display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:12px 15px;
   color:var(--page);background:var(--text);font-size:16px;border-radius:16px;
 }
@@ -39,9 +43,6 @@ body dialog#first-look[open]{display:block}
 #first-look button:disabled,.fl-change button:disabled{opacity:.46;cursor:default}
 #first-look .fl-consent {background:var(--sand);padding:15px;border-radius:18px;margin:0 0 16px}
 #first-look .fl-consent small {margin-top:0}
-#first-look .fl-body > label.tick {display:flex;align-items:flex-start;gap:10px;margin:12px 0 18px}
-#first-look .fl-body > label.tick small {margin:0}
-#first-look #fl-clean {flex:0 0 18px;width:18px;height:18px;margin:1px 0;accent-color:var(--text)}
 #first-look .fl-consent label {display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:450;margin-top:11px}
 #first-look input[type=checkbox]{width:19px;height:19px;margin:0;flex:none;accent-color:var(--coffee)}
 #first-look .fl-alert,#first-look .fl-session {font-size:13px;line-height:1.45;margin:10px 0 0;color:var(--quiet)}
@@ -75,8 +76,18 @@ body dialog#first-look[open]{display:block}
 #fl-tour[data-step="2"] .fl-ring:after{content:"";position:absolute;bottom:-6px;background:#fcfaf6;border:2px solid #ac774c;box-shadow:0 3px 14px #19140d22;width:16px;height:16px;border-radius:50%;animation:fl-drag 2s infinite}
 body:has(#fl-tour[data-step="2"]) .belt{touch-action:pan-y;cursor:grab}
 body header .profile img.faceCrop {object-position:center;transform:none;mix-blend-mode:normal}
-.fl-change {display:grid;gap:14px}
-.fl-change img {margin:0 auto;width:138px;height:138px;object-fit:cover;border-radius:50%;background:var(--sand)}
+.fl-change {display:grid;gap:14px;text-align:center}
+.fl-change [hidden],.fl-change small:empty{display:none}
+.fl-change .fl-current,.fl-change canvas{display:grid;place-items:center;margin:auto;width:min(192px,48vw,30dvh);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--sand)}
+.fl-change img{width:100%;height:100%;object-fit:cover}
+.fl-current img.fullPortrait,.avatarButton img.fullPortrait{object-position:50% 1%;transform:scale(2.45);transform-origin:50% 1%}
+.fl-change canvas{touch-action:none;cursor:grab;outline-offset:3px}
+.fl-change canvas:active{cursor:grabbing}
+.fl-change .fl-crop{display:grid;gap:10px;font-size:13px;color:var(--quiet)}
+.fl-crop label{display:flex;align-items:center;gap:12px;margin:0 auto;width:min(100%,300px);color:inherit}
+.fl-change .fl-crop input[type=range]{margin:0;padding:0;min-height:32px;accent-color:var(--coffee);background:none;border:0}
+.fl-change button.fl-second{background:var(--sand);color:var(--text)}
+.fl-change p,.fl-change button.fl-link{margin:0;font-size:14px}
 @keyframes fl-rotate {to{transform:rotate(360deg)}}
 @keyframes fl-enter {from{opacity:0;transform:translateY(7px)}}
 @keyframes fl-ring {from{opacity:0}}
@@ -92,6 +103,7 @@ body header .profile img.faceCrop {object-position:center;transform:none;mix-ble
   body dialog#first-look {max-width:none;max-height:100dvh;width:100%;height:100dvh;border:0;border-radius:0}
   #first-look .fl-shell {display:flex;flex-direction:column;min-height:100%;padding-bottom:env(safe-area-inset-bottom,0px)}
   #first-look .fl-visual {height:clamp(215px,36dvh,370px);flex:none;background:radial-gradient(ellipse at 54% 26%,#ede0cf,#ddc9b3)}
+  #first-look [data-page="1"] .fl-visual{height:clamp(140px,calc(100dvh - 500px),36dvh)}
   #first-look .fl-photo {object-fit:contain;mask-image:linear-gradient(to right,transparent,#000 22%,#000 78%,transparent)}
   #first-look .fl-photo.own {mask-image:none;padding:10px}
   #first-look .fl-side {flex:1;gap:15px;padding:15px 6% 20px}

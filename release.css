@@ -285,7 +285,7 @@ input[type="color"] {
         .sectionLinks button,
         header button,
         nav button,
-        button:not(.primary),
+        button:not(.primary,.fl-main),
         input,
         select,
         textarea,

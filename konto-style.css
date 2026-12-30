@@ -171,7 +171,10 @@ body dialog#fitting[open] > * {flex:none;min-width:0;}
 .accountFace{text-align:center;justify-items:center;gap:5px;margin-bottom:8px;overflow-wrap:anywhere}
 .accountFace span,.accountFace small,.accountProfile footer,.accountDelete{font-size:13px;color:var(--quiet)}
 .accountFace h3{font-size:23px;margin-top:8px}
+.accountFace .profileImageEdit{display:grid;justify-items:center;gap:8px;color:var(--text);font-size:14px;font-weight:560}
+.accountFace .avatarButton{color:inherit}
 .avatarButton{position:relative;width:90px;height:90px;display:grid;place-items:center;border-radius:50%;background:var(--sand)}
+.avatarButton .portraitClip{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;color:inherit;overflow:hidden}
 .avatarButton img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .avatarButton i{position:absolute;bottom:0;right:-2px;border-radius:50%;display:grid;place-items:center;width:30px;height:30px;background:var(--text);color:var(--page);border:2px solid var(--page)}
 .accountGroup{background:var(--sand);padding:0 15px;border-radius:19px;gap:0}
@@ -353,6 +356,14 @@ body dialog#fl-tour.liveTour::backdrop{background:transparent;backdrop-filter:no
 .fl-scanState progress{grid-column:1/-1;width:100%;height:6px;accent-color:var(--coffee);border:0;border-radius:6px;overflow:hidden}
 .fl-scanState progress::-webkit-progress-bar{background:var(--sand)}
 .fl-scanState progress::-webkit-progress-value{background:var(--coffee);border-radius:6px}
+#first-look .fl-tourInvite{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:4px 0 12px;color:var(--text);font-size:clamp(17px,2vw,20px);font-weight:600;line-height:1.26;letter-spacing:-.03em;text-wrap:balance}
+#first-look .fl-tourInvite svg{flex:none;color:var(--coffee);align-self:flex-end;margin:0 12px -6px 0}
+#first-look .fl-body button[data-fl="tourNow"]{min-height:60px;font-size:18px}
+#first-look .fl-body button[data-fl="waitHere"]{min-height:44px;margin-top:4px;padding-inline:14px;font-size:13px;font-weight:450}
+@media(max-width:660px) and (max-height:740px){
+  body #first-look [data-page="3"] .fl-visual{height:clamp(110px,calc(100dvh - 500px),30dvh)}
+  #first-look .fl-scanState{margin-bottom:10px}
+}
 #first-look .fl-wait{text-align:center;font-size:14px;padding:5px 0}
 .fl-sample .fl-await,.fl-build .dockPreview{color:var(--coffee)}
 .dayAvatar.fl-await:has(.fl-orbit):before{display:none}
@@ -433,6 +444,9 @@ body dialog#fl-tour.liveTour::backdrop{background:transparent;backdrop-filter:no
 .uploadIssue .retryItem{grid-column:1/-1}
 .uploadIssue .retryPhoto,.uploadIssue .planLink{grid-column:1/-1;justify-self:start;margin-top:-10px;text-decoration:underline;text-underline-offset:3px}
 .uploadIssue .retryItem input{width:18px;height:18px;accent-color:var(--text)}
+.uploadIssue .reviewProduct{grid-column:1/-1;min-width:0;font-size:13px;font-weight:550}
+.reviewProduct summary{cursor:pointer;padding:9px 0}
+.uploadIssue .reviewProduct img{width:100%;height:auto;background:var(--paper,#fff)}
 @media(max-width:410px){
  .uploadDock:has([data-try=question]) .dockPreview{width:36px;height:44px}
  .uploadDock:has([data-try=question]) strong{font-size:12px}
